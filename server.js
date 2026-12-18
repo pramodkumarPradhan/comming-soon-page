@@ -37,8 +37,9 @@ function resolveFilePath(urlPath) {
   const fullPath = path.resolve(ROOT_DIR, normalized);
 
   const indexFile = path.join(ROOT_DIR, "index.html");
+  const logoFile = path.join(ROOT_DIR, "logo.jpg");
   const assetsDir = path.join(ROOT_DIR, "assets") + path.sep;
-  if (fullPath !== indexFile && !fullPath.startsWith(assetsDir)) {
+  if (fullPath !== indexFile && fullPath !== logoFile && !fullPath.startsWith(assetsDir)) {
     return null;
   }
 
