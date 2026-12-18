@@ -1,0 +1,10 @@
+{
+  "name": "ramgold-fitness-coming-soon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ramgold Fitness coming soon landing page",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
