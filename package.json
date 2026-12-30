@@ -1,10 +1,10 @@
 {
-  "name": "ramgold-fitness-coming-soon",
-  "version": "1.0.0",
+  "name": "ramgold-gym",
   "private": true,
-  "description": "Ramgold Fitness coming soon landing page",
+  "version": "2.0.0",
+  "description": "RAMGOLD — Strength & Recovery Club, Gopalgaon, Balasore",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node scripts/dev-server.js",
+    "dev": "node scripts/dev-server.js"
   }
 }

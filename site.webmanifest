@@ -1,0 +1,17 @@
+{
+  "name": "RAMGOLD FITNESS — Strength & Recovery Club",
+  "short_name": "RAMGOLD FITNESS",
+  "description": "15,000 sq ft Strength & Recovery Club in Bagbrundaban, Gopalgaon, Balasore. Olympic iron, Smart Kiosk, Biometric Entry, Zumba Studio, Sauna & Ice Bath.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0A06",
+  "theme_color": "#D89207",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

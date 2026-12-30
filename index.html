@@ -1,558 +1,1191 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07070a">
-  <meta name="description" content="Ramgold Fitness is coming soon. A stronger era starts here.">
-  <title>Ramgold Fitness | Coming Soon</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      --bg: #07070a;
-      --text: #ffffff;
-      --text-soft: #e4e4ec;
-      --text-muted: #9b9ba8;
-      --gold-bright: #fde047;
-      --gold: #f59e0b;
-      --ember: #ff6b2b;
-      background: var(--bg);
-      color: var(--text);
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAMGOLD FITNESS | Best Gym in Balasore — Strength, Zumba, Sauna &amp; Ice Bath</title>
+  <meta name="description" content="RAMGOLD FITNESS in Bagbrundaban, Gopalgaon, Balasore (15,000 sq ft). Calibrated Olympic iron, Balasore's first Smart Gym Kiosk, eSSL biometric entry, Zumba studio, 85°C infrared sauna, 4°C ice bath &amp; club café. Plans from ₹1,500/mo." />
+  <meta name="keywords" content="RAMGOLD FITNESS, Ramgold Gym Balasore, best gym in Balasore, gym in Gopalgaon Balasore, gym near Old Stadium Balasore, strength training Balasore, Zumba classes Balasore, ice bath sauna Balasore, smart gym kiosk Odisha, Bagbrundaban gym" />
+  <meta name="author" content="RAMGOLD FITNESS" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="geo.region" content="IN-OR" />
+  <meta name="geo.placename" content="Bagbrundaban, Gopalgaon, Balasore, Odisha" />
+  <meta name="theme-color" content="#D89207" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RAMGOLD FITNESS" />
 
-    * {
-      box-sizing: border-box;
-    }
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RAMGOLD FITNESS" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="RAMGOLD FITNESS — Strength &amp; Recovery Club | Gopalgaon, Balasore" />
+  <meta property="og:description" content="15,000 sq ft flagship club in Balasore featuring Olympic calibrated iron, Smart Gym Kiosk, eSSL biometric entry, Zumba studio, 85°C infrared sauna, 4°C ice bath &amp; café." />
+  <meta property="og:image" content="assets/photos/floor-iron.jpg" />
+  <meta property="og:image:alt" content="RAMGOLD FITNESS calibrated Olympic iron strength floor in Balasore" />
 
-    body {
-      min-width: 0;
-      min-height: 100svh;
-      margin: 0;
-      overflow-x: clip;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 158, 11, 0.22), transparent 60%),
-        radial-gradient(ellipse 70% 45% at 85% 105%, rgba(255, 107, 43, 0.16), transparent 58%),
-        var(--bg);
-    }
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RAMGOLD FITNESS | Best Gym in Balasore" />
+  <meta name="twitter:description" content="Strength, Zumba, Balasore's first Smart Gym Kiosk, Infrared Sauna &amp; 4°C Ice Bath in Gopalgaon, Balasore. Plans from ₹1,500/mo." />
+  <meta name="twitter:image" content="assets/photos/floor-iron.jpg" />
+  <meta name="twitter:image:alt" content="RAMGOLD FITNESS strength training floor in Balasore" />
 
-    body::before {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
-      content: "";
-      opacity: .06;
-      pointer-events: none;
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
     }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  </script>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="alternate icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="manifest" href="site.webmanifest" />
 
-    .page {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      min-height: 100svh;
-      flex-direction: column;
-      gap: 14px;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px clamp(16px, 4vw, 48px);
-    }
-
-    .topbar,
-    .footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    .brand-logo {
-      display: block;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.12);
-      color: #fde68a;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-
-    .status-dot {
-      position: relative;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #fbbf24;
-      box-shadow: 0 0 12px #f59e0b;
-    }
-
-    .status-dot::after {
-      position: absolute;
-      inset: -4px;
-      border: 1.5px solid rgba(251, 191, 36, 0.72);
-      border-radius: 50%;
-      content: "";
-      animation: statusPulse 2s cubic-bezier(.22, 1, .36, 1) infinite;
-    }
-
-    main {
-      display: flex;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .hero-panel {
-      position: relative;
-      display: grid;
-      width: 100%;
-      flex: 1;
-      overflow: hidden;
-      align-content: center;
-      justify-items: center;
-      padding: clamp(28px, 5vw, 64px) clamp(18px, 4vw, 48px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 28px;
-      background: #0d0d12;
-      box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.75),
-        0 0 60px rgba(245, 158, 11, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      text-align: center;
-      isolation: isolate;
-      --mx: 50%;
-      --my: 38%;
-    }
-
-    .hero-photo {
-      position: absolute;
-      z-index: -3;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 50%;
-      opacity: .5;
-      filter: grayscale(22%) contrast(1.18);
-      transform-origin: center center;
-      animation: kenBurns 22s ease-in-out infinite alternate;
-    }
-
-    .hero-panel::before {
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      background:
-        radial-gradient(circle 460px at var(--mx) var(--my), rgba(245, 158, 11, 0.22), transparent 65%),
-        linear-gradient(180deg, rgba(7, 7, 11, 0.82) 0%, rgba(10, 10, 15, 0.74) 48%, rgba(7, 7, 11, 0.92) 100%);
-      content: "";
-    }
-
-    .hero-panel::after {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.72);
-      content: "";
-      pointer-events: none;
-    }
-
-    .hero-content {
-      width: min(100%, 820px);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 100%;
-      margin: 0 auto 18px;
-      padding: 7px 15px;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 999px;
-      background: rgba(15, 15, 20, 0.76);
-      backdrop-filter: blur(10px);
-      color: #fde68a;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      animation: fadeUp .6s cubic-bezier(.16, 1, .3, 1) both;
-    }
-
-    .eyebrow-spark {
-      color: var(--gold-bright);
-      font-size: 12px;
-      line-height: 1;
-    }
-
-    h1 {
-      margin: 0;
-      color: #ffffff;
-      font-size: clamp(38px, 8.8vw, 88px);
-      font-weight: 900;
-      letter-spacing: -.045em;
-      line-height: .96;
-      text-transform: uppercase;
-      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.78);
-      animation: fadeUp .7s .06s cubic-bezier(.16, 1, .3, 1) both;
-    }
-
-    h1 .accent {
-      display: inline-block;
-      margin-top: 8px;
-      background: linear-gradient(110deg, #fef08a 0%, #fbbf24 32%, #ffffff 50%, #f59e0b 68%, #ff7a2f 100%);
-      background-size: 220% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(245, 158, 11, 0.38));
-      animation: shimmerText 6s ease-in-out infinite;
-    }
-
-    .tagline {
-      margin: 16px auto 0;
-      color: var(--text-soft);
-      font-size: clamp(15px, 2vw, 19px);
-      font-weight: 600;
-      letter-spacing: .01em;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-      animation: fadeUp .75s .12s cubic-bezier(.16, 1, .3, 1) both;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 26px;
-      animation: fadeUp .8s .18s cubic-bezier(.16, 1, .3, 1) both;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 15px;
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 999px;
-      background: rgba(14, 14, 20, 0.82);
-      backdrop-filter: blur(12px);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .02em;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .chip svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      color: #fbbf24;
-    }
-
-    .launch-bar {
-      width: min(100%, 320px);
-      margin: 28px auto 0;
-      animation: fadeUp .85s .24s cubic-bezier(.16, 1, .3, 1) both;
-    }
-
-    .launch-meta {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      color: #e4e4ec;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .launch-meta span:last-child {
-      color: #fbbf24;
-    }
-
-    .launch-track {
-      position: relative;
-      height: 7px;
-      overflow: hidden;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .launch-fill {
-      position: relative;
-      width: 82%;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #ff6b2b, #f59e0b, #fde047);
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.65);
-    }
-
-    .launch-fill::after {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-      content: "";
-      animation: barSweep 2.4s ease-in-out infinite;
-    }
-
-    .footer {
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: .03em;
-    }
-
-    .footer-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--text-soft);
-    }
-
-    .footer-star {
-      color: var(--gold);
-      font-size: 14px;
-    }
-
-    @keyframes statusPulse {
-      0% {
-        transform: scale(.8);
-        opacity: .95;
+  <!-- Structured Data (LocalBusiness / ExerciseGym + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ExerciseGym",
+        "name": "RAMGOLD FITNESS — Strength & Recovery Club",
+        "alternateName": "RAMGOLD FITNESS Balasore",
+        "description": "15,000 sq ft Strength and Recovery Club in Bagbrundaban, Gopalgaon, Balasore featuring calibrated Olympic barbells, Realleader machines, Zumba studio, Balasore's first Smart Gym Kiosk, eSSL biometric entry, 85°C infrared sauna, steam, jacuzzi, 4°C ice bath, posing room, and Monster & Espresso Club Café.",
+        "image": "assets/photos/floor-iron.jpg",
+        "logo": "assets/logo.png",
+        "telephone": "+91-9937348262",
+        "email": "concierge@ramgoldgym.com",
+        "priceRange": "₹1,500 - ₹18,000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "The Biswal, Infront of Old Stadium, Bagbrundaban, Gopalgaon",
+          "addressLocality": "Balasore",
+          "addressRegion": "Odisha",
+          "postalCode": "756001",
+          "addressCountry": "IN"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Balasore"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "05:30",
+            "closes": "23:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "05:30",
+            "closes": "12:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/ramgold_fitness?jplx=Z2RnaWs5eTdlbmt2"
+        ],
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Calibrated Olympic Barbell Platforms", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Balasore's First Smart Gym Kiosk", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "eSSL Biometric Face & Thumb Entry Gate", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Zumba Dance Studio", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "85°C Infrared Sauna, Steam & Jacuzzi", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "4°C Chilled Ice Bath", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Competition Posing Room", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Club Café (Monster Energy & Espresso Bar)", "value": true }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "RAMGOLD FITNESS Membership Plans",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "Monthly Plan (1 Month)",
+              "price": "1800",
+              "priceCurrency": "INR",
+              "description": "₹1,800/month with ₹4,000 one-time admission. Includes 1× Sauna, Steam & Jacuzzi per month."
+            },
+            {
+              "@type": "Offer",
+              "name": "Quarterly Plan (3 Months)",
+              "price": "4800",
+              "priceCurrency": "INR",
+              "description": "₹4,800 for 3 months (₹1,600/mo effective) with ₹3,000 one-time admission. Includes 1× Sauna, Steam, Jacuzzi & Ice Bath per month."
+            },
+            {
+              "@type": "Offer",
+              "name": "Half Yearly Plan (6 Months)",
+              "price": "9000",
+              "priceCurrency": "INR",
+              "description": "₹9,000 for 6 months (₹1,500/mo effective) with ₹2,000 one-time admission. Includes 1× Sauna, Steam, Jacuzzi & Ice Bath per month."
+            },
+            {
+              "@type": "Offer",
+              "name": "Annual Plan (12 Months)",
+              "price": "18000",
+              "priceCurrency": "INR",
+              "description": "₹18,000 for 12 months (₹1,500/mo effective) with One-Time Admission completely FREE. Includes 1× Sauna, Steam, Jacuzzi & Ice Bath per month."
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where is RAMGOLD FITNESS located in Balasore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RAMGOLD FITNESS is located at The Biswal, Infront of Old Stadium, Bagbrundaban, Gopalgaon, Balasore - 756001, Odisha."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the opening hours of RAMGOLD FITNESS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RAMGOLD FITNESS is open Monday to Saturday from 05:30 AM to 11:00 PM, and on Sunday from 05:30 AM to 12:00 PM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the monthly membership fee at RAMGOLD FITNESS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Monthly membership is ₹1,800 (with ₹4,000 one-time lifetime admission). Quarterly is ₹4,800, Half Yearly is ₹9,000, and the Annual plan is ₹18,000 with One-Time Admission completely FREE."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does RAMGOLD FITNESS have Sauna, Ice Bath, Zumba, and a Smart Kiosk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The 15,000 sq ft club includes an 85°C Infrared Sauna, Steam, Jacuzzi, 4°C Ice Bath, high-energy Zumba Studio, Posing Room, eSSL Biometric Gate, Monster & Espresso Club Café, and Balasore's first Smart Gym Kiosk."
+            }
+          }
+        ]
       }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="alternate icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-      75%,
-      100% {
-        transform: scale(2.2);
-        opacity: 0;
-      }
-    }
+  <!-- Single Google Fonts Request: Archivo + Anton + Orbitron logo display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,400..900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
 
-    @keyframes kenBurns {
-      0% {
-        transform: scale(1) translate3d(0, 0, 0);
-      }
-
-      100% {
-        transform: scale(1.07) translate3d(-1%, -1%, 0);
-      }
-    }
-
-    @keyframes shimmerText {
-      0%,
-      100% {
-        background-position: 0% 50%;
-      }
-
-      50% {
-        background-position: 100% 50%;
-      }
-    }
-
-    @keyframes barSweep {
-      0% {
-        transform: translateX(-100%);
-      }
-
-      100% {
-        transform: translateX(180%);
-      }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .page {
-        gap: 12px;
-        padding: 14px 12px;
-      }
-
-      .brand {
-        font-size: 12px;
-        letter-spacing: .12em;
-      }
-
-      .brand-logo {
-        width: 34px;
-        height: 34px;
-      }
-
-      .status {
-        padding: 6px 11px;
-        font-size: 10.5px;
-      }
-
-      .hero-panel {
-        border-radius: 22px;
-        padding: 26px 16px;
-      }
-
-      .eyebrow {
-        margin-bottom: 14px;
-        font-size: 10.5px;
-      }
-
-      .chips {
-        gap: 8px;
-        margin-top: 22px;
-      }
-
-      .chip {
-        padding: 8px 12px;
-        font-size: 12px;
-      }
-
-      .launch-bar {
-        margin-top: 24px;
-      }
-
-      .footer {
-        font-size: 11px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-      }
-
-      .hero-photo {
-        transform: none !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-
 <body>
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="Ramgold Fitness coming soon">
-        <img class="brand-logo" src="logo.jpg" alt="Ramgold Fitness logo">
-        <span>Ramgold Fitness</span>
+  <!-- ======================================================================
+       1. STICKY HEADER + REAL-TIME HOURS PILL + MOBILE DRAWER
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-seal" aria-label="RAM GOLD FITNESS Home">
+        <span class="seal-badge" aria-hidden="true">
+          <img src="assets/logo.png" alt="RAM GOLD FITNESS logo" width="40" height="40" />
+        </span>
+        <span class="brand-logo-plaque">
+          <svg class="rg-wordmark-svg rg-header-wordmark" viewBox="0 0 396 76" aria-label="RAM GOLD FITNESS" role="img">
+            <defs>
+              <linearGradient id="rgWhiteGradH" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="55%" stop-color="#F1F2F6" />
+                <stop offset="100%" stop-color="#C8CBD2" />
+              </linearGradient>
+              <linearGradient id="rgGoldGradH" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF2AE" />
+                <stop offset="28%" stop-color="#F8C630" />
+                <stop offset="68%" stop-color="#D89207" />
+                <stop offset="100%" stop-color="#9A5F00" />
+              </linearGradient>
+              <linearGradient id="rgGoldBarH" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(216,146,7,0.12)" />
+                <stop offset="50%" stop-color="#FFE47A" />
+                <stop offset="100%" stop-color="rgba(216,146,7,0.12)" />
+              </linearGradient>
+            </defs>
+            <g fill="url(#rgWhiteGradH)">
+              <!-- R (futuristic stemless upper-left) -->
+              <path d="M8,10 H48 Q58,10 58,20 V23 Q58,32 48,32 H18 V46 H8 V24 H45 Q48,24 48,21 V20 Q48,17 45,17 H8 Z M34,31 L58,46 H44 L23,31 Z" />
+              <!-- A (chevron inverted-V, no crossbar) -->
+              <path d="M84,10 H96 L116,46 H105 L90,18 L75,46 H64 Z" />
+              <!-- M -->
+              <path d="M123,10 H134 L152,31 L170,10 H181 V46 H171 V22 L152,43 L133,22 V46 H123 Z" />
+            </g>
+            <g fill="url(#rgGoldGradH)">
+              <!-- G -->
+              <path d="M208,10 H242 V18 H210 Q207,18 207,21 V35 Q207,38 210,38 H234 V30 H220 V23 H244 V46 H208 Q197,46 197,36 V20 Q197,10 208,10 Z" />
+              <!-- O -->
+              <path fill-rule="evenodd" d="M261,10 H285 Q296,10 296,20 V36 Q296,46 285,46 H261 Q250,46 250,36 V20 Q250,10 261,10 Z M263,18 Q260,18 260,21 V35 Q260,38 263,38 H283 Q286,38 286,35 V21 Q286,18 283,18 Z" />
+              <!-- L -->
+              <path d="M303,10 H313 V38 H340 V46 H303 Z" />
+              <!-- D -->
+              <path fill-rule="evenodd" d="M346,10 H376 Q389,10 389,22 V34 Q389,46 376,46 H346 Z M356,18 V38 H374 Q379,38 379,33 V23 Q379,18 374,18 Z" />
+            </g>
+            <!-- Flanking Gold Hairlines + Spaced FITNESS -->
+            <rect x="14" y="60.5" width="76" height="2.6" rx="1.3" fill="url(#rgGoldBarH)" />
+            <text x="198" y="66.5" text-anchor="middle" fill="url(#rgWhiteGradH)" font-family="Orbitron, Archivo, Arial Black, sans-serif" font-size="13.5" font-weight="800" letter-spacing="10.5">FITNESS</text>
+            <rect x="306" y="60.5" width="76" height="2.6" rx="1.3" fill="url(#rgGoldBarH)" />
+          </svg>
+        </span>
       </a>
-      <div class="status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Launching Soon</span>
+
+      <nav class="header-nav" id="headerNav" aria-label="Primary"></nav>
+
+      <div class="header-actions">
+        <div class="hours-pill" id="hoursPill" aria-live="polite">
+          <span class="hours-dot" aria-hidden="true"></span>
+          <span class="hours-label">Checking hours…</span>
+        </div>
+
+        <a href="#booking" class="btn-trial">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Book a Tour</span>
+        </a>
+
+        <button class="hamburger-btn" id="drawerOpenBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero-panel" aria-label="Ramgold Fitness coming soon">
-        <img class="hero-photo" src="assets/gym-hero.jpg" alt="Dumbbells and training equipment in a modern gym"
-          fetchpriority="high">
-        <div class="hero-content">
-          <p class="eyebrow">
-            <span class="eyebrow-spark" aria-hidden="true">✦</span>
-            <span>Strength &amp; Recovery</span>
-          </p>
-          <h1>Ramgold Fitness<br><span class="accent">Coming Soon</span></h1>
-          <p class="tagline">A stronger era starts here.</p>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <span class="drawer-seal-ring" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="36" height="36" />
+        </span>
+        <span class="brand-logo-plaque is-drawer">
+          <svg class="rg-wordmark-svg rg-drawer-wordmark" viewBox="0 0 396 76" aria-label="RAM GOLD FITNESS" role="img">
+            <g fill="url(#rgWhiteGradH)">
+              <path d="M8,10 H48 Q58,10 58,20 V23 Q58,32 48,32 H18 V46 H8 V24 H45 Q48,24 48,21 V20 Q48,17 45,17 H8 Z M34,31 L58,46 H44 L23,31 Z" />
+              <path d="M84,10 H96 L116,46 H105 L90,18 L75,46 H64 Z" />
+              <path d="M123,10 H134 L152,31 L170,10 H181 V46 H171 V22 L152,43 L133,22 V46 H123 Z" />
+            </g>
+            <g fill="url(#rgGoldGradH)">
+              <path d="M208,10 H242 V18 H210 Q207,18 207,21 V35 Q207,38 210,38 H234 V30 H220 V23 H244 V46 H208 Q197,46 197,36 V20 Q197,10 208,10 Z" />
+              <path fill-rule="evenodd" d="M261,10 H285 Q296,10 296,20 V36 Q296,46 285,46 H261 Q250,46 250,36 V20 Q250,10 261,10 Z M263,18 Q260,18 260,21 V35 Q260,38 263,38 H283 Q286,38 286,35 V21 Q286,18 283,18 Z" />
+              <path d="M303,10 H313 V38 H340 V46 H303 Z" />
+              <path fill-rule="evenodd" d="M346,10 H376 Q389,10 389,22 V34 Q389,46 376,46 H346 Z M356,18 V38 H374 Q379,38 379,33 V23 Q379,18 374,18 Z" />
+            </g>
+            <rect x="14" y="60.5" width="76" height="2.6" rx="1.3" fill="url(#rgGoldBarH)" />
+            <text x="198" y="66.5" text-anchor="middle" fill="#FFFFFF" font-family="Orbitron, Archivo, Arial Black, sans-serif" font-size="13.5" font-weight="800" letter-spacing="10.5">FITNESS</text>
+            <rect x="306" y="60.5" width="76" height="2.6" rx="1.3" fill="url(#rgGoldBarH)" />
+          </svg>
+        </span>
+      </div>
+      <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="hours-pill drawer-hours" id="drawerHoursPill">
+      <span class="hours-dot" aria-hidden="true"></span>
+      <span class="hours-label">Checking hours…</span>
+    </div>
+    <nav class="drawer-nav" id="drawerNav" aria-label="Mobile"></nav>
+    <div class="drawer-foot">
+      <a href="#booking" class="btn-trial drawer-cta" id="drawerBookBtn">
+        <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Book a Tour</span>
+      </a>
+      <small class="drawer-foot-note">Bagbrundaban · Gopalgaon, Balasore · Open 7 Days</small>
+    </div>
+  </aside>
 
-          <div class="chips" aria-label="Focus areas">
-            <span class="chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
-              </svg>
-              <span>Strength</span>
-            </span>
-            <span class="chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
-              </svg>
-              <span>Conditioning</span>
-            </span>
-            <span class="chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-              <span>Recovery</span>
-            </span>
+  <main>
+    <!-- ====================================================================
+         2. HERO — ROTATING TRAINING RING
+         ==================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg-layer" aria-hidden="true">
+        <img class="hero-bg-photo" src="assets/photos/zone-lifting.jpg" alt="" />
+        <img class="hero-mobile-bg-photo" id="heroMobileBgPhoto" src="assets/photos/floor-iron.jpg" alt="" />
+        <div class="hero-bg-scrim"></div>
+        <div class="hero-bg-wordmark">RAMGOLD FITNESS</div>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-copy-head">
+            <div class="hero-top-meta">
+              <span class="hero-loc-pill" id="heroEyebrow"></span>
+              <span class="ring-index" id="ringIndexLabel">01 / 08</span>
+            </div>
+
+            <div class="hero-active-meta">
+              <span class="tag-pill" id="heroStationCat">Strength Floor</span>
+            </div>
+
+            <h1 class="hero-station-anton" id="heroStationName">OLYMPIC BARBELL</h1>
+
+            <div class="hero-metric-row">
+              <strong class="hero-metric-big" id="heroStationMetric">20 KG · IPF</strong>
+              <span class="hero-metric-sub" id="heroSub">Competition Steel</span>
+            </div>
           </div>
 
-          <div class="launch-bar" aria-label="Launch status">
-            <div class="launch-meta">
-              <span>Opening Soon</span>
-              <span>82%</span>
+          <div class="hero-copy-foot">
+            <p class="hero-station-desc" id="heroStationDesc"></p>
+
+            <ul class="hero-specs-row" id="heroSpecsRow" aria-label="Station highlights"></ul>
+
+            <div class="hero-controls">
+              <button type="button" class="btn-primary" id="viewStationBtn">
+                <span>View station</span>
+                <span aria-hidden="true">&#8594;</span>
+              </button>
+              <div class="ring-arrows">
+                <button type="button" class="circle-btn" id="ringPrevBtn" aria-label="Previous station">&lsaquo;</button>
+                <button type="button" class="circle-btn" id="ringNextBtn" aria-label="Next station">&rsaquo;</button>
+              </div>
             </div>
-            <div class="launch-track">
-              <div class="launch-fill"></div>
+
+            <p class="hero-drag-hint">
+              <span class="drag-hint-icon" aria-hidden="true">&#8635;</span>
+              <span>Drag the turntable or use arrows to spin the stations</span>
+            </p>
+
+            <div class="hero-club-strip" aria-label="Club highlights">
+              <span><strong>Biometric</strong> Gate</span>
+              <span><strong>Zumba</strong> Studio</span>
+              <span><strong>Posing</strong> Room</span>
+              <span><strong>Cafeteria</strong> &amp; Monster</span>
             </div>
           </div>
         </div>
-      </section>
-    </main>
 
-    <footer class="footer">
-      <span>Ramgold Fitness</span>
-      <span class="footer-note"><span class="footer-star" aria-hidden="true">✦</span> Get Ready</span>
-    </footer>
+        <div class="hero-stage" id="heroStage">
+          <div class="mobile-stage-topbar" aria-hidden="true">
+            <span class="mobile-stage-live"><span class="mobile-live-dot"></span>360° CLUB RING</span>
+            <span class="mobile-stage-badge" id="mobileStageBadge">ACTIVE STATION</span>
+          </div>
+          <div class="hero-ambient-ring" aria-hidden="true"></div>
+          <div class="turntable-wrap" id="turntableWrap">
+            <svg class="turntable-dial-svg" viewBox="0 0 500 500" aria-hidden="true">
+              <circle cx="250" cy="250" r="236" fill="none" stroke="rgba(176,114,0,0.20)" stroke-width="1" stroke-dasharray="2 10" />
+              <circle cx="250" cy="250" r="180" fill="none" stroke="rgba(23,17,16,0.08)" stroke-width="1" />
+            </svg>
+            <div class="active-spotlight-glow" aria-hidden="true"></div>
+            <span class="active-station-pill" aria-hidden="true">ACTIVE STATION</span>
+            <div class="turntable-ring" id="turntableRing" aria-label="Interactive rotating gym stations"></div>
+            <div class="turntable-hub" aria-hidden="true">
+              <img class="hub-logo" src="assets/logo.png" alt="RAMGOLD FITNESS" width="160" height="160" />
+            </div>
+          </div>
+          <div class="mobile-station-dock" id="mobileStationDock" role="tablist" aria-label="Quick station selector"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. BUILD YOUR WEEKLY SPLIT (INTERACTIVE WHEEL BUILDER)
+         ==================================================================== -->
+    <section class="builder-section" id="builder">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="builderEyebrow"></p>
+          <h2 class="section-title" id="builderTitle"></h2>
+          <p class="section-sub" id="builderSub"></p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="wheel-column">
+            <div class="split-wheel" id="splitWheel">
+              <div class="wheel-center">
+                <span class="wheel-count" id="wheelCount">0</span>
+                <span class="wheel-label">PLANS / SERVICES</span>
+                <button type="button" class="wheel-clear" id="wheelClearBtn" hidden>Clear plan</button>
+              </div>
+              <div class="wheel-items" id="wheelItems"></div>
+            </div>
+          </div>
+
+          <div class="catalog-column">
+            <div class="builder-tabs" id="builderTabs" role="tablist" aria-label="Membership plans & service categories"></div>
+
+            <div class="builder-list" id="builderList" aria-live="polite"></div>
+
+            <div class="split-ticket" id="splitTicket">
+              <div class="ticket-row">
+                <div>
+                  <span class="ticket-kicker">YOUR MEMBERSHIP &amp; SERVICES</span>
+                  <strong class="ticket-summary" id="ticketSummary">0 items selected</strong>
+                </div>
+                <div class="ticket-price-wrap">
+                  <span class="ticket-kicker">EST. PACKAGE TOTAL</span>
+                  <strong class="ticket-total" id="ticketTotal">₹0</strong>
+                </div>
+              </div>
+              <div class="ticket-chips" id="ticketChips"></div>
+              <button type="button" class="btn-yellow full-btn" id="carrySplitBtn">
+                <span>Attach to Admission / Tour</span>
+                <span aria-hidden="true">&#8595;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. THE TRAINING FLOOR (VIDEO BANNER + 4 PASS CARDS)
+         ==================================================================== -->
+    <section class="floor-section" id="floor">
+      <div class="container">
+        <div class="floor-banner">
+          <video
+            class="floor-video lazy-video"
+            muted
+            loop
+            playsinline
+            preload="none"
+            id="floorBannerVideo"
+            aria-label="Training floor atmosphere">
+          </video>
+          <div class="floor-overlay"></div>
+          <div class="floor-banner-content">
+            <p class="eyebrow light" id="floorEyebrow"></p>
+            <h2 class="floor-headline" id="floorHeadline"></h2>
+            <a href="#programs" class="btn-yellow" id="floorCta">See the programs</a>
+          </div>
+        </div>
+
+        <div class="combos-grid" id="combosGrid"></div>
+        <div class="pricing-sheet" id="membershipPriceSheet" aria-label="Official Ramgold Fitness Membership Price List and Savings"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4B. LOAD THE BAR (INTERACTIVE CALIBRATED BARBELL LAB)
+         ==================================================================== -->
+    <section class="ltb-section" id="barbell-lab">
+      <div class="ltb-card">
+        <div class="container ltb-head">
+          <div>
+            <p class="eyebrow" id="ltbEyebrow">IPF CALIBRATED IRON</p>
+            <h2 class="section-title" id="ltbTitle">LOAD THE BAR</h2>
+            <p class="ltb-sub" id="ltbSub"></p>
+          </div>
+          <div class="ltb-presets" id="ltbPresets" aria-label="Quick weight presets"></div>
+        </div>
+
+        <div class="ltb-bar-stage" aria-hidden="true">
+          <div class="ltb-sleeve-cap left"></div>
+          <div class="ltb-side ltb-left" id="ltbLeft"></div>
+          <div class="ltb-collar left"></div>
+          <div class="ltb-shaft-gap">
+            <span class="ltb-knurl"></span>
+            <span class="ltb-knurl center"></span>
+            <span class="ltb-knurl"></span>
+          </div>
+          <div class="ltb-collar right"></div>
+          <div class="ltb-side ltb-right" id="ltbRight"></div>
+          <div class="ltb-sleeve-cap right"></div>
+        </div>
+
+        <div class="container ltb-readout">
+          <div class="ltb-kg-wrap" aria-live="polite">
+            <span class="ltb-total" id="ltbTotal">20</span>
+            <span class="ltb-unit">KG</span>
+          </div>
+          <div class="ltb-status-col">
+            <span class="ltb-tier-pill" id="ltbTier">EMPTY 20 KG BAR</span>
+            <p class="ltb-msg" id="ltbMsg">Tap a plate to load a pair.</p>
+            <div class="ltb-meter">
+              <div class="ltb-meter-fill" id="ltbMeterFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container ltb-controls">
+          <div class="ltb-buttons" id="ltbButtons"></div>
+          <a href="#booking" class="btn-primary ltb-cta" id="ltbBookBtn">
+            <span>Book a Tour &amp; Try Lift</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4C. COLLAGE STAGE (SCROLL-SCATTERED PHOTOS + 25KG ROLLING PLATE)
+         ==================================================================== -->
+    <section class="collage-stage-section" id="sec-collage">
+      <div class="collage-sticky-viewport">
+        <!-- Scroll-scattered Gym Equipment & Zone Photos -->
+        <div class="collage-photos-layer" id="collagePhotosLayer" aria-hidden="true">
+          <figure class="c-photo" data-x="-39" data-y="-28" data-r="-4"><img src="assets/photos/zone-zumba.jpg" alt="" /></figure>
+          <figure class="c-photo" data-x="-25" data-y="-31" data-r="3"><img src="assets/photos/zone-lifting.jpg" alt="" /></figure>
+          <figure class="c-photo" data-x="-9" data-y="-29" data-r="-2"><img src="assets/photos/zone-posing.jpg" alt="" /></figure>
+          <figure class="c-photo" data-x="8" data-y="-30" data-r="3"><img src="assets/photos/prog-power.jpg" alt="" /></figure>
+          <figure class="c-photo" data-x="24" data-y="-28" data-r="-2.5"><img src="assets/photos/prog-hypertrophy.jpg" alt="" /></figure>
+          <figure class="c-photo" data-x="39" data-y="-29" data-r="2"><img src="assets/photos/zone-conditioning.jpg" alt="" /></figure>
+
+          <figure class="c-photo" data-x="-38" data-y="4" data-r="3.5"><img src="assets/photos/prog-squat.jpg" alt="" /></figure>
+          <figure class="c-photo" data-x="34" data-y="8" data-r="-3.5"><img src="assets/photos/zone-boxing.jpg" alt="" /></figure>
+          <figure class="c-photo" data-x="41" data-y="18" data-r="2.5"><img src="assets/photos/zone-turf.jpg" alt="" /></figure>
+
+          <figure class="c-photo" data-x="-25" data-y="30" data-r="-2.5"><img src="assets/photos/zone-fuel.jpg" alt="" /></figure>
+          <figure class="c-photo" data-x="-3" data-y="31" data-r="2"><img src="assets/photos/zone-plunge.jpg" alt="" /></figure>
+          <figure class="c-photo" data-x="20" data-y="30" data-r="-3"><img src="assets/photos/zone-sauna.jpg" alt="" /></figure>
+        </div>
+
+        <!-- Centerpiece Giant RAMGOLD Wordmark + Center Photo + Brush Script + CTAs -->
+        <div class="collage-center-lockup">
+          <div class="center-behind-photo">
+            <img src="assets/photos/prog-power.jpg" alt="Ramgold Fitness athlete and barbell" />
+          </div>
+
+          <div class="giant-wordmark-box">
+            <div class="giant-wordmark-plaque" aria-label="RAM GOLD FITNESS">
+              <svg class="rg-wordmark-svg rg-collage-wordmark" viewBox="0 0 396 76" role="img" aria-label="RAM GOLD FITNESS">
+                <g fill="url(#rgWhiteGradH)">
+                  <path d="M8,10 H48 Q58,10 58,20 V23 Q58,32 48,32 H18 V46 H8 V24 H45 Q48,24 48,21 V20 Q48,17 45,17 H8 Z M34,31 L58,46 H44 L23,31 Z" />
+                  <path d="M84,10 H96 L116,46 H105 L90,18 L75,46 H64 Z" />
+                  <path d="M123,10 H134 L152,31 L170,10 H181 V46 H171 V22 L152,43 L133,22 V46 H123 Z" />
+                </g>
+                <g fill="url(#rgGoldGradH)">
+                  <path d="M208,10 H242 V18 H210 Q207,18 207,21 V35 Q207,38 210,38 H234 V30 H220 V23 H244 V46 H208 Q197,46 197,36 V20 Q197,10 208,10 Z" />
+                  <path fill-rule="evenodd" d="M261,10 H285 Q296,10 296,20 V36 Q296,46 285,46 H261 Q250,46 250,36 V20 Q250,10 261,10 Z M263,18 Q260,18 260,21 V35 Q260,38 263,38 H283 Q286,38 286,35 V21 Q286,18 283,18 Z" />
+                  <path d="M303,10 H313 V38 H340 V46 H303 Z" />
+                  <path fill-rule="evenodd" d="M346,10 H376 Q389,10 389,22 V34 Q389,46 376,46 H346 Z M356,18 V38 H374 Q379,38 379,33 V23 Q379,18 374,18 Z" />
+                </g>
+                <rect x="14" y="60.5" width="76" height="2.6" rx="1.3" fill="url(#rgGoldBarH)" />
+                <text x="198" y="66.5" text-anchor="middle" fill="url(#rgWhiteGradH)" font-family="Orbitron, Archivo, Arial Black, sans-serif" font-size="13.5" font-weight="800" letter-spacing="10.5">FITNESS</text>
+                <rect x="306" y="60.5" width="76" height="2.6" rx="1.3" fill="url(#rgGoldBarH)" />
+              </svg>
+            </div>
+            <div class="brush-overlay" id="brushSubtitle">FORGE YOUR STRENGTH</div>
+          </div>
+
+          <div class="collage-cta-row">
+            <a href="#zones" class="btn-collage-solid">EXPLORE SPACES</a>
+            <a href="#booking" class="btn-collage-outline">BOOK A TOUR</a>
+          </div>
+        </div>
+
+        <!-- Rolling 25 KG RAMGOLD Weight Plate (Bottom Left) -->
+        <div class="rolling-plate-wrap" id="rollingPlate" aria-hidden="true">
+          <svg viewBox="0 0 220 220" class="plate-svg">
+            <defs>
+              <radialGradient id="plateGrad" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#3c342e" />
+                <stop offset="65%" stop-color="#19130f" />
+                <stop offset="100%" stop-color="#0b0705" />
+              </radialGradient>
+              <path id="plateArcTop" d="M 48,110 A 62,62 0 1,1 172,110" />
+            </defs>
+            <circle cx="110" cy="110" r="102" fill="url(#plateGrad)" stroke="#ff8c1a" stroke-width="4" />
+            <circle cx="110" cy="110" r="76" fill="none" stroke="rgba(255,226,154,0.28)" stroke-width="2" />
+            <circle cx="110" cy="110" r="28" fill="#140b04" stroke="#ffb800" stroke-width="5" />
+            <circle cx="110" cy="110" r="18" fill="#ff6b00" opacity="0.22" />
+            <text fill="#ffe29a" font-family="Anton, sans-serif" font-size="20" letter-spacing="3">
+              <textPath href="#plateArcTop" startOffset="50%" text-anchor="middle">RAMGOLD</textPath>
+            </text>
+            <text x="42" y="116" text-anchor="middle" fill="#ffe29a" font-family="monospace" font-size="11" font-weight="700">25 KG</text>
+            <text x="178" y="116" text-anchor="middle" fill="#ffe29a" font-family="monospace" font-size="11" font-weight="700">25 KG</text>
+          </svg>
+        </div>
+
+        <!-- Bottom 5-Column Feature Row -->
+        <div class="collage-bottom-features">
+          <div class="features-heading">WHAT YOU CAN FIND AT RAMGOLD FITNESS &bull; GOPALGAON, BALASORE</div>
+          <div class="features-5-grid">
+            <span>BIOMETRIC ENTRY GATE</span>
+            <span>ZUMBA &amp; POSING ROOM</span>
+            <span>OLYMPIC BARBELLS &amp; TURF</span>
+            <span>CAFETERIA &amp; MONSTER</span>
+            <span>SAUNA &amp; ICE BATH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. TRAINING AT RAMGOLD (BIOMETRIC ENTRY, FLOOR SCREENS & PHOTO STRIPS)
+         ==================================================================== -->
+    <section class="zones-section" id="zones">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="zonesEyebrow"></p>
+          <h2 class="section-title" id="zonesTitle"></h2>
+          <p class="section-sub" id="zonesSub"></p>
+        </div>
+
+        <div class="gate-screen-panel" id="gateScreenPanel" aria-label="Biometric entry gate, smart screens & cafeteria">
+          <div class="gate-shell-grid">
+            <div class="gate-media-frame is-biometric" id="gateMediaFrame">
+              <img id="gatePreviewImg" src="assets/photos/zone-biometric.jpg" alt="Ramgold Fitness eSSL Biometric Turnstile Gate" />
+              <div class="gate-scan-beam" aria-hidden="true"></div>
+              <div class="gate-hud-top">
+                <span class="gate-hud-tag" id="gateMediaTag">LIVE eSSL TURNSTILE</span>
+                <span class="gate-hud-status" id="gateHudStatus">ACCESS READY</span>
+              </div>
+              <div class="gate-reticle" aria-hidden="true"><span></span></div>
+            </div>
+
+            <div class="gate-content-col">
+              <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="Club facility systems"></div>
+              <div class="gate-copy">
+                <span class="gate-badge" id="gateBadge">eSSL FACE ID + THUMB ACTIVE</span>
+                <h3 id="gateTitle">Biometric Turnstile Entry Gate</h3>
+                <p id="gateDesc"></p>
+              </div>
+              <div class="gate-metrics" id="gateMetrics"></div>
+              <div class="kiosk-modes-row" id="kioskModesRow" hidden></div>
+              <div class="gate-actions-row">
+                <button type="button" class="gate-scan-btn" id="gateScanBtn">Test Biometric Check-In</button>
+                <span class="gate-scan-note" id="gateScanNote">Zero cards needed · Seamless gate entry</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zones-strips" id="zonesStrips"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5B. BALASORE'S FIRST SMART GYM KIOSK (SHOWCASE + 9:16 TOTEM)
+         ==================================================================== -->
+    <section class="smart-kiosk-section" id="smart-kiosk" aria-labelledby="smartKioskTitle">
+      <div class="sk-bg-layer" aria-hidden="true">
+        <img id="smartKioskBgImg" src="assets/kiosk/kiosk-bg.webp" alt="" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="container sk-container">
+        <div class="sk-hero-head">
+          <p class="eyebrow light" id="smartKioskEyebrow">BALASORE'S FIRST</p>
+          <h2 class="section-title light" id="smartKioskTitle">Balasore's First Smart Gym Kiosk</h2>
+          <p class="section-sub light sk-subline" id="smartKioskSub">Your membership, workout and diet in one touch</p>
+          <div class="sk-hero-actions">
+            <a href="#skHardwareStage" class="btn-yellow sk-action-btn" id="skSeeActionBtn">
+              <span id="skActionLabel">See It In Action</span>
+              <span aria-hidden="true">&#8595;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sk-main-grid">
+          <!-- Real-Shape Kiosk Hardware Totem + 9:16 Video/Poster Viewport -->
+          <div class="sk-hardware-col" id="skHardwareStage">
+            <figure class="sk-totem-chassis" aria-label="Ram Gold Fitness freestanding Smart Gym Kiosk">
+              <!-- Top Bezel: Centered Dual Facial Recognition Camera Module -->
+              <div class="sk-top-bezel">
+                <div class="sk-cam-module" aria-hidden="true">
+                  <span class="sk-lens"></span>
+                  <span class="sk-lens"></span>
+                </div>
+              </div>
+
+              <!-- Glossy Cabinet Body with Molten-Gold Left Wave & 9:16 Video Frame -->
+              <div class="sk-screen-bezel">
+                <div class="sk-gold-side-wave" aria-hidden="true"></div>
+                <div class="sk-screen-frame">
+                  <img class="sk-poster" id="smartKioskPoster" src="assets/kiosk/kiosk-poster.webp" alt="Ram Gold Fitness Smart Gym Kiosk screen preview" loading="lazy" decoding="async" />
+                  <video id="smartKioskVideo" class="sk-video" poster="assets/kiosk/kiosk-poster.webp" autoplay loop muted playsinline preload="metadata">
+                    <source src="assets/kiosk-demo.mp4" type="video/mp4" />
+                  </video>
+                </div>
+              </div>
+
+              <!-- Lower Pedestal with Real Circular Gold Logo & Molten-Gold Bottom Wave -->
+              <div class="sk-pedestal">
+                <div class="sk-pedestal-seal">
+                  <img src="assets/logo.png" alt="RAM GOLD FITNESS logo" width="110" height="110" loading="lazy" decoding="async" />
+                </div>
+                <svg class="sk-pedestal-wave" viewBox="0 0 360 54" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="skPedWaveGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#FFE47A" />
+                      <stop offset="48%" stop-color="#F5C518" />
+                      <stop offset="100%" stop-color="#9A5F00" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,18 C85,4 165,44 275,26 C318,19 345,28 360,34 L360,54 L0,54 Z" fill="url(#skPedWaveGrad)" opacity="0.92" />
+                  <path d="M0,30 C95,12 190,48 360,28 L360,54 L0,54 Z" fill="#FFE47A" opacity="0.38" />
+                </svg>
+              </div>
+            </figure>
+
+            <!-- Video Player Controls (kept cleanly off the hardware frame) -->
+            <div class="sk-player-bar" role="group" aria-label="Kiosk video playback controls">
+              <button type="button" class="sk-ctrl-btn" id="skPauseBtn" aria-pressed="false">Pause Video</button>
+              <button type="button" class="sk-ctrl-btn" id="skSoundBtn" aria-pressed="false">Sound: Off</button>
+              <span class="sk-video-note" id="skVideoNote">9:16 Active Preview</span>
+            </div>
+          </div>
+
+          <!-- Right Column: 4 Feature Cards with Animated Sample Demo Screens -->
+          <div class="sk-features-grid" id="skFeaturesGrid"></div>
+        </div>
+
+        <!-- How It Works Strip -->
+        <div class="sk-steps-panel">
+          <div class="sk-steps-head">
+            <span class="sk-steps-kicker">HOW IT WORKS</span>
+            <strong>Three fast steps in front of the lobby totem</strong>
+          </div>
+          <div class="sk-steps-row" id="skStepsRow"></div>
+        </div>
+
+        <!-- Join Now WhatsApp CTA -->
+        <div class="sk-join-row">
+          <a href="#" class="btn-yellow sk-join-btn" id="skJoinBtn" target="_blank" rel="noopener">
+            <span id="skJoinLabel">Join Now</span>
+            <span aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. CLASS & PROGRAM REEL (PINNED HORIZONTAL SCROLL + WAVY SVG RIBBON)
+         ==================================================================== -->
+    <section class="programs-section" id="programs">
+      <div class="programs-pin-track" id="programsPinTrack">
+        <div class="programs-sticky" id="programsSticky">
+          <div class="container programs-header">
+            <p class="eyebrow" id="programsEyebrow"></p>
+            <h2 class="programs-headline">
+              <span class="type-word" id="typeWord">Train</span><span class="type-caret" aria-hidden="true"></span>
+              <span class="static-word" id="staticWord">STRONGER.</span>
+            </h2>
+          </div>
+
+          <!-- 17-point mouse-reactive SVG wavy textPath jelly ribbon -->
+          <div class="ribbon-wrap" id="ribbonWrap" aria-hidden="true">
+            <svg class="jelly-svg" id="jellySvg" viewBox="0 0 1600 130" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <path id="jellyWavePath" d="" />
+              </defs>
+              <path id="jellyRibbonStroke" d="" fill="none" stroke="#F5C518" stroke-width="46" stroke-linecap="round" />
+              <text class="jelly-text" dy="6">
+                <textPath id="jellyTextPath" href="#jellyWavePath" startOffset="0%"></textPath>
+              </text>
+            </svg>
+          </div>
+
+          <div class="reel-viewport" id="reelViewport">
+            <div class="reel-track" id="reelTrack"></div>
+          </div>
+
+          <div class="container reel-footer">
+            <div class="reel-progress-bar">
+              <div class="reel-progress-fill" id="reelProgressFill"></div>
+            </div>
+            <div class="reel-counter" id="reelCounter">01 / 08</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. OFFERS SLIDER
+         ==================================================================== -->
+    <section class="offers-section" id="offers">
+      <div class="container">
+        <div class="offers-card" id="offersCard">
+          <div class="offers-slides" id="offersSlides"></div>
+          <div class="offers-controls">
+            <button type="button" class="circle-btn light-outline" id="offerPrevBtn" aria-label="Previous offer">&#8592;</button>
+            <div class="offers-dots" id="offersDots"></div>
+            <button type="button" class="circle-btn light-outline" id="offerNextBtn" aria-label="Next offer">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. THE PROGRAM BOOK (CONTINUOUS SCROLL-DRIVEN BOOK)
+         ==================================================================== -->
+    <section class="book-section" id="book">
+      <div class="container book-intro">
+        <div class="book-head-row">
+          <div>
+            <p class="eyebrow" id="bookEyebrow"></p>
+            <h2 class="section-title" id="bookTitle"></h2>
+          </div>
+          <div class="book-nav-controls" aria-label="Book page controls">
+            <button type="button" class="book-arrow-btn" id="bookPrevBtn" aria-label="Previous chapter">&#8592; Prev</button>
+            <span class="book-page-badge" id="bookPageBadge">01 / 06</span>
+            <button type="button" class="book-arrow-btn" id="bookNextBtn" aria-label="Next chapter">Next &#8594;</button>
+          </div>
+        </div>
+        <div class="book-chips" id="bookChips"></div>
+      </div>
+
+      <!-- Desktop continuous scroll-driven 3D book -->
+      <div class="book-scroll-track" id="bookScrollTrack">
+        <div class="book-sticky">
+          <div class="book-stage" id="bookStage">
+            <div class="book-chassis" id="bookChassis">
+              <div class="book-base-left" id="bookBaseLeft"></div>
+              <div class="book-base-right" id="bookBaseRight"></div>
+              <div class="book-leaves" id="bookLeaves"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile clean single-column chapter stack -->
+      <div class="container book-mobile-stack" id="bookMobileStack"></div>
+    </section>
+
+    <!-- ====================================================================
+         9. LIFT & RECOVER (SPLIT VIDEO WIPE + 3D FLOORPLAN)
+         ==================================================================== -->
+    <section class="wipe-section" id="wipe">
+      <div class="wipe-bg-marquee" aria-hidden="true">
+        <div class="wipe-bg-track" id="wipeBgTrack"></div>
+      </div>
+
+      <div class="container">
+        <div class="section-head wipe-head">
+          <p class="eyebrow" id="wipeEyebrow">REAL TRANSFORMATION</p>
+          <h2 class="section-title" id="wipeTitle">130 KG TO 75 KG · SLIDE TO COMPARE</h2>
+        </div>
+        <div class="wipe-card" id="wipeCard">
+          <video class="wipe-video wipe-base lazy-video" muted loop playsinline preload="none" id="wipeRightVideo"></video>
+          <div class="wipe-clip-layer" id="wipeClipLayer">
+            <video class="wipe-video lazy-video" muted loop playsinline preload="none" id="wipeLeftVideo"></video>
+          </div>
+
+          <span class="wipe-pill left" id="wipeLeftLabel"></span>
+          <span class="wipe-pill right" id="wipeRightLabel"></span>
+
+          <div class="wipe-divider" id="wipeDivider" role="slider" aria-label="Compare Lift and Recover zones" aria-valuemin="8" aria-valuemax="92" aria-valuenow="52" tabindex="0">
+            <span class="wipe-handle">&#8596;</span>
+          </div>
+        </div>
+
+        <div class="wipe-actions">
+          <a href="#booking" class="btn-primary">
+            <span>Book a Tour</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+
+          <button type="button" class="floorplan-trigger" id="openFloorplanBtn">
+            <span class="fp-badge">3D</span>
+            <span class="fp-copy">
+              <strong>Pick your zone in 3D</strong>
+              <small>Explore all 3 levels interactively</small>
+            </span>
+            <span class="fp-arrow" aria-hidden="true">&#8599;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. EVERY NIGHT HAS A SESSION (CRIMSON MARQUEE + DETAILS PANEL)
+         ==================================================================== -->
+    <section class="sessions-section" id="sessions">
+      <div class="container sessions-head">
+        <p class="eyebrow light" id="sessionsEyebrow"></p>
+        <h2 class="section-title light" id="sessionsTitle"></h2>
+        <p class="section-sub light" id="sessionsSub"></p>
+      </div>
+
+      <div class="sessions-marquee-wrap" id="sessionsMarqueeWrap">
+        <div class="sessions-track" id="sessionsTrack"></div>
+      </div>
+
+      <div class="container">
+        <div class="session-details" id="sessionDetails" aria-live="polite">
+          <div class="sd-when">
+            <span class="sd-kicker">WHEN</span>
+            <strong id="sdWhen">—</strong>
+          </div>
+          <div class="sd-meta">
+            <span class="sd-kicker">PROTOCOL</span>
+            <strong id="sdCat">—</strong>
+            <span class="sd-val" id="sdVal">—</span>
+          </div>
+          <p class="sd-desc" id="sdDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10B. RAMGOLD CAFÉ (MONSTER DRINKS, COFFEE & PROTEIN BOWLS)
+         ==================================================================== -->
+    <section class="cafe-section" id="cafe">
+      <div class="container">
+        <div class="cafe-banner">
+          <div class="cafe-photo-wrap">
+            <img id="cafeHeroImg" src="assets/photos/cafe-monster.jpg" alt="Ramgold Fitness Cafe with espresso machine, iced coffee, bowls, and chilled Monster cans" />
+            <span class="cafe-live-pill" id="cafeLiveBadge">COOLER CHILLED AT 4°C · ESPRESSO BAR OPEN</span>
+          </div>
+          <div class="cafe-intro-panel">
+            <p class="eyebrow light" id="cafeEyebrow">CLUB CAFÉ · MONSTER BAR &amp; COFFEE</p>
+            <h2 class="section-title light" id="cafeTitle">CAFÉ · MONSTER &amp; ESPRESSO</h2>
+            <p class="cafe-sub" id="cafeSub"></p>
+            <div class="cafe-highlights">
+              <span><strong>Monster Cans</strong> Iced Cooler</span>
+              <span><strong>Hot &amp; Iced</strong> Espresso Coffee</span>
+              <span><strong>30g Whey</strong> &amp; Fuel Bowls</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cafe-tabs" id="cafeTabs" role="tablist" aria-label="Cafe menu categories"></div>
+        <div class="cafe-menu-grid" id="cafeMenuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         11. BOOK A TOUR & ADMISSION (SIMPLE 5-FIELD FORM)
+         ==================================================================== -->
+    <section class="booking-section" id="booking">
+      <div class="container">
+        <div class="simple-form-card">
+          <form class="tour-form" id="bookingForm" novalidate>
+            <div class="tour-head">
+              <p class="eyebrow" id="bookingEyebrow">ADMISSION INQUIRY · WHATSAPP &amp; HR SHEET</p>
+              <h2 class="section-title" id="bookingTitle">INTERESTED FOR ADMISSION</h2>
+              <p class="section-sub" id="bookingSub">Share your details below—saves for HR Google Sheet review &amp; sends directly to WhatsApp.</p>
+            </div>
+
+            <div class="carried-banner" id="carriedBanner" hidden>
+              <div>
+                <strong>Custom split attached</strong>
+                <span id="carriedText"></span>
+              </div>
+              <button type="button" class="carried-clear" id="carriedClearBtn" aria-label="Remove attached split">&times;</button>
+            </div>
+
+            <div class="normal-grid-2">
+              <div class="field-group">
+                <label for="guestName">Full Name *</label>
+                <input id="guestName" type="text" placeholder="Your full name" required />
+              </div>
+              <div class="field-group">
+                <label for="guestPhone">Phone Number *</label>
+                <input id="guestPhone" type="tel" placeholder="+91 99373 48262" required />
+              </div>
+            </div>
+
+            <div class="normal-grid-3">
+              <div class="field-group">
+                <label for="guestAge">Age *</label>
+                <input id="guestAge" type="number" min="12" max="90" placeholder="e.g. 24" required />
+              </div>
+              <div class="field-group">
+                <label for="guestHeight">Height *</label>
+                <input id="guestHeight" type="text" placeholder="5'9&quot; / 175cm" required />
+              </div>
+              <div class="field-group">
+                <label for="guestWeight">Weight (kg) *</label>
+                <input id="guestWeight" type="number" min="30" max="250" step="0.5" placeholder="e.g. 72" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="guestPlan">Preferred Membership Plan</label>
+              <select id="guestPlan"></select>
+            </div>
+
+            <div class="booking-submit-row">
+              <button type="submit" class="btn-primary submit-trial-btn" id="submitTourBtn">
+                <span id="submitBtnText">Save Interest for Admission</span>
+                <span aria-hidden="true">&#8594;</span>
+              </button>
+            </div>
+            <div class="booking-feedback-box" id="bookingFeedback" role="status" hidden></div>
+
+            <div class="hr-sheet-bar" id="hrSheetBar">
+              <div class="hr-sheet-meta">
+                <span class="hr-sheet-dot" id="hrSheetDot" aria-hidden="true"></span>
+                <div class="hr-sheet-copy">
+                  <strong class="hr-owner-notice">FOR HR &amp; OWNER ONLY · PASSWORD PROTECTED</strong>
+                  <small id="hrSheetStatus">All Registered: 0 · New Batch: 0</small>
+                </div>
+              </div>
+              <div class="hr-sheet-actions">
+                <button type="button" class="hr-mini-btn is-outline" id="hrExportAllPdfBtn">All Customers (<span id="hrAllCount">0</span>)</button>
+                <button type="button" class="hr-mini-btn is-gold" id="hrExportNewPdfBtn">New Customers (<span id="hrSavedCount">0</span>)</button>
+              </div>
+            </div>
+
+            <div class="hr-config-panel" id="hrPassPanel" hidden>
+              <label for="hrPassInput" id="hrPassLabel">HR &amp; Owner Password Required</label>
+              <div class="hr-config-row">
+                <input id="hrPassInput" type="password" placeholder="Enter HR / Owner password" autocomplete="off" />
+                <button type="button" class="hr-mini-btn is-save" id="hrUnlockDownloadBtn">Unlock &amp; Download PDF</button>
+                <button type="button" class="hr-mini-btn is-outline" id="hrCancelPassBtn">Cancel</button>
+              </div>
+              <small id="hrPassMsg">Accessible only to authorized HR &amp; Club Owner.</small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-shell">
+        <div class="footer-grid">
+          <div class="footer-col footer-col-brand">
+            <div class="footer-brand-lockup">
+              <span class="footer-seal-ring" aria-hidden="true">
+                <img src="assets/logo.png" alt="RAM GOLD FITNESS logo" width="46" height="46" />
+              </span>
+              <div>
+                <svg class="rg-wordmark-svg rg-footer-wordmark" viewBox="0 0 396 76" aria-label="RAM GOLD FITNESS" role="img">
+                  <defs>
+                    <linearGradient id="rgWhiteGradF" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1D1712" />
+                      <stop offset="60%" stop-color="#2E251E" />
+                      <stop offset="100%" stop-color="#4A3D31" />
+                    </linearGradient>
+                    <linearGradient id="rgGoldGradF" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#F7CF48" />
+                      <stop offset="40%" stop-color="#D89207" />
+                      <stop offset="100%" stop-color="#9A5F00" />
+                    </linearGradient>
+                    <linearGradient id="rgGoldBarF" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="rgba(176,114,0,0.12)" />
+                      <stop offset="50%" stop-color="#D89207" />
+                      <stop offset="100%" stop-color="rgba(176,114,0,0.12)" />
+                    </linearGradient>
+                  </defs>
+                  <g fill="url(#rgWhiteGradF)">
+                    <path d="M8,10 H48 Q58,10 58,20 V23 Q58,32 48,32 H18 V46 H8 V24 H45 Q48,24 48,21 V20 Q48,17 45,17 H8 Z M34,31 L58,46 H44 L23,31 Z" />
+                    <path d="M84,10 H96 L116,46 H105 L90,18 L75,46 H64 Z" />
+                    <path d="M123,10 H134 L152,31 L170,10 H181 V46 H171 V22 L152,43 L133,22 V46 H123 Z" />
+                  </g>
+                  <g fill="url(#rgGoldGradF)">
+                    <path d="M208,10 H242 V18 H210 Q207,18 207,21 V35 Q207,38 210,38 H234 V30 H220 V23 H244 V46 H208 Q197,46 197,36 V20 Q197,10 208,10 Z" />
+                    <path fill-rule="evenodd" d="M261,10 H285 Q296,10 296,20 V36 Q296,46 285,46 H261 Q250,46 250,36 V20 Q250,10 261,10 Z M263,18 Q260,18 260,21 V35 Q260,38 263,38 H283 Q286,38 286,35 V21 Q286,18 283,18 Z" />
+                    <path d="M303,10 H313 V38 H340 V46 H303 Z" />
+                    <path fill-rule="evenodd" d="M346,10 H376 Q389,10 389,22 V34 Q389,46 376,46 H346 Z M356,18 V38 H374 Q379,38 379,33 V23 Q379,18 374,18 Z" />
+                  </g>
+                  <rect x="14" y="60.5" width="76" height="2.6" rx="1.3" fill="url(#rgGoldBarF)" />
+                  <text x="198" y="66.5" text-anchor="middle" fill="#1D1712" font-family="Orbitron, Archivo, Arial Black, sans-serif" font-size="13.5" font-weight="800" letter-spacing="10.5">FITNESS</text>
+                  <rect x="306" y="60.5" width="76" height="2.6" rx="1.3" fill="url(#rgGoldBarF)" />
+                </svg>
+                <span class="footer-brand-sub" id="footerBrandSub">Strength &amp; Recovery Club</span>
+              </div>
+            </div>
+            <p class="footer-address-box" id="footerAddress"></p>
+            <div class="footer-facility-pills">
+              <span>15,000 SQ FT</span>
+              <span>eSSL Biometric</span>
+              <span>Sauna · Ice Bath</span>
+            </div>
+          </div>
+
+          <div class="footer-col footer-col-explore">
+            <h4 class="footer-col-title">EXPLORE CLUB</h4>
+            <ul class="footer-nav-list">
+              <li><a href="#hero">Training Stations</a></li>
+              <li><a href="#builder">Plans &amp; Services</a></li>
+              <li><a href="#floor">Membership Price List</a></li>
+              <li><a href="#zones">10 Club Zones &amp; Café</a></li>
+              <li><a href="#programs">Classes &amp; Programs</a></li>
+              <li><a href="#book">The Program Book</a></li>
+              <li><a href="#booking">Admission Inquiry</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-col-title">OPENING HOURS</h4>
+            <div class="footer-hours-card">
+              <div class="footer-hour-row">
+                <span>Mon – Sat</span>
+                <strong id="footerHoursWeek">05:30 – 23:00</strong>
+              </div>
+              <div class="footer-hour-row">
+                <span>Sunday</span>
+                <strong id="footerHoursSun">05:30 – 12:00</strong>
+              </div>
+              <small id="footerHours">Open 7 Days · Morning &amp; Late Night Batches</small>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-col-title">DESK &amp; CONNECT</h4>
+            <div class="footer-contact-card">
+              <a href="tel:+919937348262" class="footer-contact-line" id="footerPhoneLink">+91 99373 48262 / 95563 28262</a>
+              <a href="https://www.instagram.com/ramgold_fitness?jplx=Z2RnaWs5eTdlbmt2" target="_blank" rel="noopener" class="footer-contact-ig" id="footerContact">@ramgold_fitness &#8599;</a>
+              <a href="https://wa.me/919937348262?text=Hi%20RAMGOLD%20FITNESS%2C%20I%20would%20like%20to%20visit%20the%20gym." target="_blank" rel="noopener" class="footer-wa-btn">Chat on WhatsApp &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-credit">
+          <span>Copyright &copy; 2026 RAMGOLD FITNESS. All rights reserved.</span>
+          <span>Designed &amp; Developed by <a href="mailto:promodpradhan369@gmail.com" title="Email promodpradhan369@gmail.com">Pramod</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       STATION INSPECTOR MODAL (Hero Zoom + 4 Flying Gym Props)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="stationModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalStationTitle">
+    <div class="station-modal-card">
+      <button type="button" class="modal-close" id="stationModalClose" aria-label="Close station modal">&times;</button>
+      <div class="modal-stage">
+        <div class="flying-props" id="flyingProps"></div>
+        <img class="modal-station-img" id="modalStationImg" src="" alt="" />
+      </div>
+      <div class="modal-info">
+        <span class="tag-pill" id="modalStationCat"></span>
+        <h3 class="station-title-anton" id="modalStationTitle"></h3>
+        <p id="modalStationDesc"></p>
+        <ul class="modal-specs" id="modalStationSpecs"></ul>
+        <a href="#booking" class="btn-primary" id="modalBookBtn">Tour this station</a>
+      </div>
+    </div>
   </div>
 
-  <script>
-    const hero = document.querySelector(".hero-panel");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  <!-- ======================================================================
+       3D ISOMETRIC FLOORPLAN MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="floorplanModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fpModalTitle">
+    <div class="fp-modal-card">
+      <button type="button" class="modal-close" id="fpModalClose" aria-label="Close 3D floorplan">&times;</button>
+      <div class="fp-header">
+        <span class="tag-pill">INTERACTIVE 3D CLUB MAP</span>
+        <h3 class="section-title" id="fpModalTitle">GOPALGAON 3-LEVEL FLOORPLAN</h3>
+      </div>
+      <div class="fp-body">
+        <div class="iso-stage">
+          <div class="iso-plate" id="isoPlate"></div>
+        </div>
+        <div class="fp-inspector" id="fpInspector">
+          <span class="tag-pill" id="fpZoneLevel"></span>
+          <h4 id="fpZoneName"></h4>
+          <p class="fp-metric" id="fpZoneMetric"></p>
+          <p id="fpZoneDesc"></p>
+          <button type="button" class="btn-primary" id="fpUseZoneBtn">Book a Tour in this zone</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    if (hero && !reducedMotion.matches) {
-      hero.addEventListener("pointermove", (event) => {
-        const rect = hero.getBoundingClientRect();
-        const x = ((event.clientX - rect.left) / rect.width) * 100;
-        const y = ((event.clientY - rect.top) / rect.height) * 100;
-        hero.style.setProperty("--mx", `${x.toFixed(1)}%`);
-        hero.style.setProperty("--my", `${y.toFixed(1)}%`);
-      });
-    }
-  </script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
-
 </html>
