@@ -6,14 +6,24 @@
 (function () {
   'use strict';
 
-  const forceTopOnReload = () => {
+  let userHasInteracted = false;
+  const markInteracted = () => { userHasInteracted = true; };
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach((ev) => {
+    window.addEventListener(ev, markInteracted, { passive: true, once: true });
+  });
+
+  const forceTopOnReload = (force = false) => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    if (window.location.hash) {
+    if (window.location.hash && (!userHasInteracted || force)) {
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (!userHasInteracted || force) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
+      if (document.body) document.body.scrollTop = 0;
+    }
   };
-  forceTopOnReload();
+  forceTopOnReload(true);
 
   const DATA = window.GYM_DATA;
   if (!DATA) return;
@@ -495,18 +505,22 @@
     function renderList() {
       const items = DATA.builder.items.filter((it) => it.category === state.activeCategory);
       listEl.innerHTML = items
-        .map(
-          (it) => `
-        <div class="builder-item">
-          <div class="builder-thumb"><img src="${it.img}" alt="${it.name}" width="48" height="48" /></div>
+        .map((it) => {
+          const cnt = state.splitCounts.get(it.id) || 0;
+          return `
+        <div class="builder-item ${cnt > 0 ? 'is-selected' : ''}" data-item-id="${it.id}">
+          <div class="builder-thumb">
+            <img src="${it.img}" alt="${it.name}" width="48" height="48" />
+          </div>
+          <span class="builder-mob-tag">${it.tag}</span>
           <div class="builder-info">
             <strong>${it.name}</strong>
-            <small>${it.meta} · ${it.tag}</small>
+            <small>${it.meta}</small>
           </div>
           <span class="builder-price">${it.price === 0 ? '<span class="ps-free-pill">FREE</span>' : `₹${it.price.toLocaleString('en-IN')}`}</span>
           <button type="button" class="builder-add-btn" data-add="${it.id}" aria-label="Add ${it.name}">+</button>
-        </div>`
-        )
+        </div>`;
+        })
         .join('');
     }
 
@@ -528,6 +542,13 @@
       $('#ticketSummary').textContent =
         totalSessions === 1 ? '1 plan / service selected' : `${totalSessions} items selected`;
       $('#ticketTotal').textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+
+      $$('.builder-item[data-item-id]', listEl).forEach((card) => {
+        const cnt = state.splitCounts.get(card.dataset.itemId) || 0;
+        card.classList.toggle('is-selected', cnt > 0);
+        const btn = card.querySelector('.builder-add-btn');
+        if (btn) btn.textContent = cnt > 0 ? String(cnt) : '+';
+      });
 
       // Place unique selected items cleanly around the cream wheel
       const radiusPct = 35.5;
@@ -579,8 +600,12 @@
 
     listEl.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-add]');
-      if (!btn) return;
-      addSplitItem(btn.dataset.add);
+      if (btn) {
+        addSplitItem(btn.dataset.add);
+        return;
+      }
+      const card = e.target.closest('.builder-item[data-item-id]');
+      if (card) addSplitItem(card.dataset.itemId);
     });
 
     const handleRemoveClick = (e) => {
@@ -632,31 +657,6 @@
     vid.dataset.srcDesktop = f.video.desktop;
     vid.dataset.srcMobile = f.video.mobile;
     vid.poster = f.video.poster;
-
-    $('#combosGrid').innerHTML = f.combos
-      .map(
-        (c) => `
-      <article class="combo-card">
-        <div class="combo-media">
-          <img src="${c.image}" alt="${c.title}" />
-          <span class="combo-tag">${c.tag}</span>
-        </div>
-        <div class="combo-body">
-          <div class="combo-rating"><span class="star">&#9733;</span> ${c.rating} · ${c.reviews}</div>
-          <h3>${c.title}</h3>
-          <p>${c.desc}</p>
-          <div class="combo-pricing">
-            <div>
-              <span class="combo-old">${c.oldPrice}</span>
-              <strong class="combo-now">${c.price}</strong>
-              <span class="combo-period">${c.period}</span>
-            </div>
-            <span class="saving-pill">${c.saving}</span>
-          </div>
-        </div>
-      </article>`
-      )
-      .join('');
 
     const mt = f.membershipTable;
     const sheetEl = $('#membershipPriceSheet');
@@ -739,7 +739,7 @@
                     (r, i) => `
                   <tr class="ps-click-row ${i === activeTierIdx ? 'is-featured-row' : ''}" data-ps-idx="${i}">
                     <td data-label="Plan"><strong>${r.plan}</strong><small>${r.duration}</small></td>
-                    <td data-label="Plan Fee" class="ps-fee">${r.planFee}</td>
+                    <td data-label="Plan Fee" class="ps-fee">${r.planFee}<small class="ps-mob-eff">${r.effective}/mo</small></td>
                     <td data-label="Admission (One Time)" class="${r.admissionFree ? '' : 'ps-adm-val'}">${r.admissionFree ? '<span class="ps-free-pill">FREE</span>' : `<strong>${r.admission}</strong>`}</td>
                     <td data-label="Effective / Mo">${r.effective}</td>
                     <td data-label="Total Savings">${r.totalSave === 'Base Plan' ? '<span class="ps-base-pill">Standard</span>' : `<span class="ps-save-pill">Save ${r.totalSave}</span>`}</td>
@@ -750,6 +750,12 @@
               </tbody>
             </table>
           </div>
+
+          <p class="ps-mob-rec-summary"><strong>Recovery / Mo:</strong> Monthly: 1× Sauna, Steam &amp; Jacuzzi (No Ice Bath) · 3M / 6M / Annual: <strong>1× Sauna, Steam, Jacuzzi &amp; 1× Ice Bath/mo</strong>.</p>
+          <button type="button" class="btn-yellow ps-mob-enroll" data-enroll-idx="${activeTierIdx}">
+            <span>Choose ${cur.plan} Plan &amp; Enroll</span>
+            <span aria-hidden="true">&#8594;</span>
+          </button>
 
           ${mt.onceNote ? `<div class="ps-once-banner">&#127915; ${mt.onceNote}</div>` : ''}
 
@@ -819,7 +825,10 @@
         if (enroll) {
           const idx = Number(enroll.dataset.enrollIdx);
           const sel = $('#guestPlan');
-          if (sel && sel.options.length > idx) sel.selectedIndex = idx;
+          if (sel && sel.options.length > idx) {
+            sel.selectedIndex = idx;
+            sel.dispatchEvent(new Event('change'));
+          }
           $('#booking')?.scrollIntoView({ behavior: 'smooth' });
         }
       });
@@ -843,21 +852,18 @@
     const rightEl = $('#ltbRight');
     const totalEl = $('#ltbTotal');
     const tierEl = $('#ltbTier');
-    const msgEl = $('#ltbMsg');
-    const meterEl = $('#ltbMeterFill');
     const btnsEl = $('#ltbButtons');
-    const presetsEl = $('#ltbPresets');
 
     let loaded = []; // array of plate objects (1 entry = 1 pair)
 
     function getTier(total, count) {
-      if (!count) return { tier: 'EMPTY 20 KG BAR', msg: 'Tap a plate below or pick a preset to load a pair.' };
-      if (count >= cfg.maxPairs) return { tier: 'BAR FULL · MAX LOAD', msg: 'Sleeve capacity reached (6 pairs). Strip a plate or clear.' };
-      if (total >= 300) return { tier: 'MONSTER LIFT · 300+ KG', msg: 'Pro strength territory. Chalk up and lock in your brace.' };
-      if (total >= 200) return { tier: 'ELITE IRON · 200+ KG', msg: 'Competition standard load. Grab chalk and call a spotter.' };
-      if (total >= 140) return { tier: 'SERIOUS WEIGHT · BRING A SPOTTER', msg: `Includes the ${cfg.barKg} kg IPF barbell + ${count} calibrated pairs.` };
-      if (total >= 100) return { tier: 'WORKING SET · SOLID PULL', msg: `Includes the ${cfg.barKg} kg IPF barbell + ${count} calibrated pairs.` };
-      return { tier: 'WARM-UP / TECHNIQUE', msg: `Includes the ${cfg.barKg} kg IPF barbell + ${count} ${count === 1 ? 'pair' : 'pairs'}.` };
+      if (!count) return 'EMPTY 20 KG BAR';
+      if (count >= cfg.maxPairs) return 'BAR FULL · MAX LOAD';
+      if (total >= 300) return 'MONSTER LIFT · 300+ KG';
+      if (total >= 200) return 'ELITE IRON · 200+ KG';
+      if (total >= 140) return 'SERIOUS WEIGHT · BRING A SPOTTER';
+      if (total >= 100) return 'WORKING SET · SOLID PULL';
+      return 'WARM-UP / TECHNIQUE';
     }
 
     function drawBar(newlyAdded = null) {
@@ -892,14 +898,7 @@
       void totalEl.offsetWidth;
       totalEl.classList.add('is-bump');
 
-      const { tier, msg } = getTier(total, loaded.length);
-      tierEl.textContent = tier;
-      msgEl.textContent = msg;
-
-      const maxPlateKg = Math.max(...cfg.plates.map((p) => p.kg));
-      const maxPossible = cfg.barKg + 2 * cfg.maxPairs * maxPlateKg;
-      const pct = Math.min(100, Math.round(((total - cfg.barKg) / (maxPossible - cfg.barKg)) * 100));
-      meterEl.style.width = `${Math.max(4, pct)}%`;
+      tierEl.textContent = getTier(total, loaded.length);
     }
 
     // Plate buttons + Undo + Clear
@@ -907,6 +906,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'ltb-plate-btn';
+      b.dataset.kg = String(plate.kg);
       b.style.setProperty('--plate-color', plate.color);
       b.innerHTML = `<span class="ltb-dot"></span><span>+${plate.kg} kg</span>`;
       b.addEventListener('click', () => {
@@ -928,23 +928,6 @@
       drawBar();
     });
     btnsEl.appendChild(clearBtn);
-
-    // Presets
-    cfg.presets.forEach((pre) => {
-      const pb = document.createElement('button');
-      pb.type = 'button';
-      pb.className = 'ltb-preset-chip';
-      pb.textContent = pre.label;
-      pb.addEventListener('click', () => {
-        loaded = pre.pairs
-          .map((kg) => cfg.plates.find((p) => p.kg === kg))
-          .filter(Boolean)
-          .map((p) => ({ ...p }));
-        loaded.sort((a, b) => b.kg - a.kg);
-        drawBar();
-      });
-      presetsEl.appendChild(pb);
-    });
 
     drawBar();
   }
@@ -2104,6 +2087,11 @@
     const heightInput = $('#guestHeight');
     const weightInput = $('#guestWeight');
     const planSelect = $('#guestPlan');
+    const peopleSelect = $('#guestPeople');
+    const peopleQuickPills = $('#peopleQuickPills');
+    const bscCount = $('#bscCount');
+    const bscPlanName = $('#bscPlanName');
+    const bscTotal = $('#bscTotal');
     const submitBtnText = $('#submitBtnText');
     const hrSheetDot = $('#hrSheetDot');
     const hrSheetStatus = $('#hrSheetStatus');
@@ -2124,6 +2112,56 @@
       planSelect.innerHTML = bk.plans.map((p) => `<option value="${p}">${p}</option>`).join('');
     }
     if (submitBtnText) submitBtnText.textContent = 'Save Interest for Admission';
+
+    const getPlanRates = (planStr) => {
+      const s = String(planStr || '');
+      if (s.startsWith('Monthly')) return { label: 'Monthly Plan', fee: 1800, adm: 4000, freeAdm: false };
+      if (s.startsWith('Quarterly')) return { label: 'Quarterly (3 Months)', fee: 4800, adm: 3000, freeAdm: false };
+      if (s.startsWith('Half Yearly')) return { label: 'Half Yearly (6 Months)', fee: 9000, adm: 2000, freeAdm: false };
+      if (s.startsWith('Annual')) return { label: 'Annual (12 Months)', fee: 18000, adm: 0, freeAdm: true };
+      return null;
+    };
+
+    const updateSelectedOptionUI = () => {
+      const people = peopleSelect ? Math.max(1, parseInt(peopleSelect.value, 10) || 1) : 1;
+      const peopleTxt = people === 1 ? '1 Person' : `${people} People`;
+      const planStr = planSelect ? planSelect.value : '';
+      const rates = getPlanRates(planStr);
+
+      if (peopleQuickPills) {
+        $$('.people-pill', peopleQuickPills).forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.dataset.people) === people);
+        });
+      }
+      if (bscCount) bscCount.textContent = peopleTxt;
+      if (bscPlanName) bscPlanName.textContent = planStr || 'Membership Inquiry';
+      if (bscTotal) {
+        if (!rates) {
+          bscTotal.textContent = `${peopleTxt} · Desk guidance & live club tour scheduled`;
+        } else {
+          const totalFee = (rates.fee * people).toLocaleString('en-IN');
+          if (rates.freeAdm) {
+            const admSaved = (4000 * people).toLocaleString('en-IN');
+            bscTotal.textContent = `${peopleTxt}: Plan ₹${totalFee} · One-Time Adm FREE (Save ₹${admSaved})`;
+          } else {
+            const totalAdm = (rates.adm * people).toLocaleString('en-IN');
+            bscTotal.textContent = `${peopleTxt}: Plan ₹${totalFee} + One-Time Adm ₹${totalAdm}`;
+          }
+        }
+      }
+    };
+
+    if (peopleQuickPills && peopleSelect) {
+      peopleQuickPills.addEventListener('click', (e) => {
+        const pill = e.target.closest('.people-pill');
+        if (!pill) return;
+        peopleSelect.value = pill.dataset.people;
+        updateSelectedOptionUI();
+      });
+    }
+    if (peopleSelect) peopleSelect.addEventListener('change', updateSelectedOptionUI);
+    if (planSelect) planSelect.addEventListener('change', updateSelectedOptionUI);
+    updateSelectedOptionUI();
 
     const readList = (key) => {
       try {
@@ -2311,6 +2349,9 @@
       const height = heightInput.value.trim();
       const weight = weightInput.value.trim();
       const plan = planSelect ? planSelect.value : '';
+      const people = peopleSelect ? Math.max(1, parseInt(peopleSelect.value, 10) || 1) : 1;
+      const peopleLabel = people === 1 ? '1 Person' : `${people} People`;
+      const planWithPeople = plan ? `${plan} (${peopleLabel})` : peopleLabel;
       const fb = $('#bookingFeedback');
       fb.hidden = false;
 
@@ -2329,18 +2370,27 @@
         age,
         height,
         weight,
-        plan,
+        people,
+        peopleLabel,
+        plan: planWithPeople,
         attachedPackage
       };
 
+      const rates = getPlanRates(plan);
+      const groupQuote = rates
+        ? rates.freeAdm
+          ? `\nSelected Total (${peopleLabel}): Plan ₹${(rates.fee * people).toLocaleString('en-IN')} · Adm FREE`
+          : `\nSelected Total (${peopleLabel}): Plan ₹${(rates.fee * people).toLocaleString('en-IN')} + Adm ₹${(rates.adm * people).toLocaleString('en-IN')}`
+        : '';
       const splitLine = attachedPackage ? `\nPackage: ${attachedPackage}` : '';
       const planLine = plan ? `\nPlan: ${plan}` : '';
       const waMsg = encodeURIComponent(
-        `Hi RAMGOLD FITNESS! INTERESTED FOR ADMISSION\nName: ${name}\nPhone: ${phone}` +
+        `Hi RAMGOLD FITNESS! INTERESTED FOR ADMISSION\nName: ${name}\nPhone: ${phone}\nPeople: ${peopleLabel}` +
         (age ? `\nAge: ${age}` : '') +
         (height ? `\nHeight: ${height}` : '') +
         (weight ? `\nWeight: ${weight} kg` : '') +
         planLine +
+        groupQuote +
         splitLine
       );
       const waPhone = (DATA.brand.whatsapp || DATA.brand.phone || '').replace(/\D/g, '');
@@ -2368,7 +2418,7 @@
       }).catch(() => {});
 
       fb.classList.add('is-ok');
-      fb.innerHTML = `<span><strong>Admission interest saved!</strong> ${name}${age ? ` (${age}y` : ''}${height ? `, ${height}` : ''}${weight ? `, ${weight}kg)` : age ? ')' : ''}</span>`;
+      fb.innerHTML = `<span><strong>Admission interest saved!</strong> ${name} · ${peopleLabel}${age ? ` (${age}y` : ''}${height ? `, ${height}` : ''}${weight ? `, ${weight}kg)` : age ? ')' : ''}</span>`;
     });
   }
 
@@ -2474,29 +2524,45 @@
     const plate = $('#rollingPlate');
     if (!sec || !photos.length) return;
 
-    const specs = photos.map((el) => ({
+    const mobileRing = [
+      { x: -35, y: -27, r: -14 },
+      { x: -17, y: -33, r: -6 },
+      { x: 2, y: -34, r: 4 },
+      { x: 21, y: -32, r: 10 },
+      { x: 36, y: -25, r: 15 },
+      { x: -38, y: -12, r: -18 },
+      { x: -39, y: 6, r: -12 },
+      { x: 39, y: -7, r: 16 },
+      { x: 38, y: 12, r: 11 },
+      { x: -29, y: 26, r: -9 },
+      { x: -1, y: 28, r: 3 },
+      { x: 28, y: 26, r: 9 }
+    ];
+
+    const specs = photos.map((el, idx) => ({
       el,
+      idx,
       x: Number(el.dataset.x || 0),
       y: Number(el.dataset.y || 0),
-      r: Number(el.dataset.r || 0)
+      r: Number(el.dataset.r || 0),
+      mx: (mobileRing[idx] && mobileRing[idx].x) ?? Number(el.dataset.x || 0) * 0.88,
+      my: (mobileRing[idx] && mobileRing[idx].y) ?? Number(el.dataset.y || 0) * 0.86,
+      mr: (mobileRing[idx] && mobileRing[idx].r) ?? Number(el.dataset.r || 0) * 1.6,
+      stagger: (idx % 6) * 0.04
     }));
 
     let secTop = 0;
     let secDist = 1;
     let maxRollX = 900;
     let plateRotMax = 1080;
-    let spreadScaleX = 1;
-    let spreadScaleY = 1;
 
     function measureCollage() {
       const mobile = window.innerWidth <= 820;
-      spreadScaleX = mobile ? 0.88 : 1;
-      spreadScaleY = mobile ? 0.86 : 1;
       const rect = sec.getBoundingClientRect();
       secTop = rect.top + window.scrollY;
       secDist = Math.max(1, sec.offsetHeight - window.innerHeight);
       if (plate) {
-        const plateW = plate.offsetWidth || (mobile ? 70 : 120);
+        const plateW = plate.offsetWidth || (mobile ? 58 : 120);
         const leftStart = plate.offsetLeft || (mobile ? 14 : 32);
         maxRollX = Math.max(180, window.innerWidth - plateW - leftStart * 2);
         const circ = Math.max(1, Math.PI * plateW);
@@ -2513,18 +2579,38 @@
 
     function render(p) {
       const mobile = window.innerWidth <= 820;
-      // On mobile start already fanned out (0.48 -> 1.0) so entry view never looks empty, then burst full on scroll
-      const effP = mobile ? 0.44 + p * 0.56 : p;
-      const ease = 1 - Math.pow(1 - Math.min(1, effP / 0.88), 2.2);
-      const opacity = mobile ? Math.min(1, 0.82 + p * 0.25) : Math.max(0, Math.min(1, p * 4.5));
-      const scale = (mobile ? 0.58 : 0.45) + ease * (mobile ? 0.36 : 0.62);
+      // All photos stay tucked deep behind the center card at p=0,
+      // then slice forward like thrown blades in 3D as the user scrolls.
       for (let i = 0; i < specs.length; i++) {
         const s = specs[i];
-        const tx = s.x * spreadScaleX * ease;
-        const ty = s.y * spreadScaleY * ease;
-        const rot = s.r * (mobile ? 1.5 : 1) * ease;
+        const span = 1 - s.stagger;
+        const localP = Math.max(0, Math.min(1, (p - s.stagger) / Math.max(0.45, span * 0.86)));
+        const ease = 1 - Math.pow(1 - localP, 2.6);
+        const whip = Math.sin(localP * Math.PI);
+
+        const targetX = mobile ? s.mx : s.x;
+        const targetY = mobile ? s.my : s.y;
+        const targetR = mobile ? s.mr : s.r;
+
+        const signX = targetX >= 0 ? 1 : -1;
+        const signY = targetY >= 0 ? 1 : -1;
+
+        const tx = targetX * ease;
+        const ty = targetY * ease;
+        const depthFinish = i % 3 === 0 ? 48 : i % 3 === 1 ? 16 : -18;
+        const tz = (-340 * (1 - ease)) + (depthFinish * ease) + (whip * (mobile ? 56 : 82));
+
+        const rx = (signY * 40 * (1 - ease)) + (-signY * 9 * ease) + (whip * signY * 14);
+        const ry = (-signX * 58 * (1 - ease)) + (signX * 15 * ease) - (whip * signX * 22);
+        const rz = (targetR * 3.8 * (1 - ease)) + (targetR * ease) + (whip * (i % 2 === 0 ? 14 : -14));
+
+        const scale = (mobile ? 0.30 : 0.32) + ease * (mobile ? 0.68 : 0.72) + whip * 0.08;
+        const opacity = Math.max(0, Math.min(1, localP * 4.2));
+
         s.el.style.opacity = opacity.toFixed(3);
-        s.el.style.transform = `translate3d(calc(-50% + ${tx.toFixed(2)}vw), calc(-50% + ${ty.toFixed(2)}vh), 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        s.el.style.transform =
+          `translate3d(calc(-50% + ${tx.toFixed(2)}vw), calc(-50% + ${ty.toFixed(2)}vh), ${tz.toFixed(1)}px) ` +
+          `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       }
       if (plate) {
         const rollX = p * maxRollX;
@@ -2613,221 +2699,6 @@
     renderCafe();
   }
 
-  /* ------------------------------------------------------------------------
-     5B. BALASORE'S FIRST SMART GYM KIOSK (SHOWCASE + 9:16 AUTO VIDEO)
-     ------------------------------------------------------------------------ */
-  function initSmartKiosk() {
-    const sk = DATA.smartKiosk;
-    if (!sk || !$('#smart-kiosk')) return;
-
-    $('#smartKioskEyebrow').textContent = sk.eyebrow;
-    $('#smartKioskTitle').textContent = sk.title;
-    $('#smartKioskSub').textContent = sk.subline;
-    $('#skActionLabel').textContent = sk.actionCta;
-    if ($('#smartKioskBgImg') && sk.bgImg) $('#smartKioskBgImg').src = sk.bgImg;
-    if ($('#smartKioskPoster') && sk.posterImg) $('#smartKioskPoster').src = sk.posterImg;
-
-    const vid = $('#smartKioskVideo');
-    const pauseBtn = $('#skPauseBtn');
-    const soundBtn = $('#skSoundBtn');
-    const videoNote = $('#skVideoNote');
-    const chassis = $('.sk-totem-chassis');
-
-    let videoReady = false;
-    let isPaused = false;
-    let isMuted = true;
-
-    if (vid) {
-      vid.muted = true;
-      const markReady = () => {
-        if (videoReady) return;
-        videoReady = true;
-        vid.classList.add('is-ready');
-        if (videoNote) videoNote.textContent = '9:16 Active Video · Live';
-        if (!isPaused) vid.play().catch(() => {});
-      };
-      const markFallback = () => {
-        if (videoReady) return;
-        vid.classList.remove('is-ready');
-        if (videoNote) videoNote.textContent = '9:16 Kiosk Screen Preview';
-      };
-
-      vid.addEventListener('loadeddata', markReady);
-      vid.addEventListener('canplay', markReady);
-      vid.addEventListener('error', markFallback);
-      const srcEl = vid.querySelector('source');
-      if (srcEl) srcEl.addEventListener('error', markFallback);
-      if (vid.readyState >= 2) markReady();
-    }
-
-    if (pauseBtn) {
-      pauseBtn.addEventListener('click', () => {
-        isPaused = !isPaused;
-        pauseBtn.setAttribute('aria-pressed', String(isPaused));
-        pauseBtn.textContent = isPaused ? 'Play Video' : 'Pause Video';
-        if (vid && videoReady) {
-          if (isPaused) vid.pause();
-          else vid.play().catch(() => {});
-        }
-      });
-    }
-
-    if (soundBtn) {
-      soundBtn.addEventListener('click', () => {
-        isMuted = !isMuted;
-        soundBtn.setAttribute('aria-pressed', String(!isMuted));
-        soundBtn.textContent = isMuted ? 'Sound: Off' : 'Sound: On';
-        if (vid) {
-          vid.muted = isMuted;
-          if (!isMuted && videoReady && isPaused) {
-            isPaused = false;
-            if (pauseBtn) {
-              pauseBtn.textContent = 'Pause Video';
-              pauseBtn.setAttribute('aria-pressed', 'false');
-            }
-            vid.play().catch(() => {});
-          }
-        }
-      });
-    }
-
-    if ($('#skSeeActionBtn')) {
-      $('#skSeeActionBtn').addEventListener('click', (e) => {
-        e.preventDefault();
-        const stage = $('#skHardwareStage');
-        if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (chassis) {
-          chassis.classList.remove('is-highlighted');
-          void chassis.offsetWidth;
-          chassis.classList.add('is-highlighted');
-        }
-      });
-    }
-
-    // Build 4 feature cards with animated Sample demo screens
-    const featuresGrid = $('#skFeaturesGrid');
-    if (featuresGrid && Array.isArray(sk.features)) {
-      const renderSampleDemo = (f) => {
-        if (f.sampleType === 'upgrade') {
-          return `
-            <div class="sk-demo-screen is-upgrade">
-              <div class="sk-demo-top">
-                <span class="sk-sample-badge">${f.sampleTag}</span>
-                <small>${f.sampleTitle}</small>
-              </div>
-              <div class="sk-demo-tiers">
-                ${f.sampleLines
-                  .map(
-                    (ln, idx) => `
-                  <div class="sk-tier-line ${ln.active ? 'is-target' : ''}" style="--d:${idx}">
-                    <span>${ln.label}</span>
-                    <strong>${ln.value}</strong>
-                  </div>`
-                  )
-                  .join('')}
-              </div>
-            </div>`;
-        }
-        if (f.sampleType === 'days') {
-          return `
-            <div class="sk-demo-screen is-days">
-              <div class="sk-demo-top">
-                <span class="sk-sample-badge">${f.sampleTag}</span>
-                <small>${f.sampleSub}</small>
-              </div>
-              <div class="sk-days-row">
-                <div class="sk-ring-gauge" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" width="54" height="54">
-                    <circle cx="32" cy="32" r="25" class="sk-ring-track" />
-                    <circle cx="32" cy="32" r="25" class="sk-ring-fill" />
-                  </svg>
-                  <span>74%</span>
-                </div>
-                <div class="sk-days-copy">
-                  <strong>${f.sampleTitle}</strong>
-                  <small>Renewal Reminder · Zero Card</small>
-                </div>
-              </div>
-            </div>`;
-        }
-        if (f.sampleType === 'workout') {
-          return `
-            <div class="sk-demo-screen is-workout">
-              <div class="sk-demo-top">
-                <span class="sk-sample-badge">${f.sampleTag}</span>
-                <small>${f.sampleTitle}</small>
-              </div>
-              <ul class="sk-demo-list">
-                ${f.sampleExercises.map((ex, idx) => `<li style="--d:${idx}">${ex}</li>`).join('')}
-              </ul>
-            </div>`;
-        }
-        return `
-          <div class="sk-demo-screen is-diet">
-            <div class="sk-demo-top">
-              <span class="sk-sample-badge">${f.sampleTag}</span>
-              <small>${f.sampleTitle}</small>
-            </div>
-            <div class="sk-macro-bars">
-              ${f.sampleMacros
-                .map(
-                  (m, idx) => `
-                <div class="sk-macro-row" style="--d:${idx}">
-                  <div class="sk-macro-lbl"><span>${m.label}</span><strong>${m.val}</strong></div>
-                  <div class="sk-macro-track"><span style="--w:${m.pct}"></span></div>
-                </div>`
-                )
-                .join('')}
-            </div>
-          </div>`;
-      };
-
-      featuresGrid.innerHTML = sk.features
-        .map(
-          (f) => `
-        <article class="sk-feat-card">
-          <div class="sk-feat-media">
-            <img src="${f.img}" alt="${f.title}" loading="lazy" decoding="async" />
-          </div>
-          <div class="sk-feat-body">
-            <h3>${f.title}</h3>
-            <p>${f.desc}</p>
-            ${renderSampleDemo(f)}
-          </div>
-        </article>`
-        )
-        .join('');
-    }
-
-    // How it works steps
-    const stepsRow = $('#skStepsRow');
-    if (stepsRow && Array.isArray(sk.steps)) {
-      stepsRow.innerHTML = sk.steps
-        .map(
-          (st, i) => `
-        <div class="sk-step-item">
-          <span class="sk-step-num">${st.num}</span>
-          <div>
-            <strong>${st.label}</strong>
-            <small>${st.detail}</small>
-          </div>
-        </div>${i < sk.steps.length - 1 ? '<span class="sk-step-arrow" aria-hidden="true">&#8594;</span>' : ''}`
-        )
-        .join('');
-    }
-
-    // Join Now on WhatsApp
-    const joinBtn = $('#skJoinBtn');
-    if (joinBtn) {
-      const waPhone = (DATA.brand.whatsapp || DATA.brand.phone || '').replace(/\D/g, '');
-      const msg = encodeURIComponent(
-        `Hi RAMGOLD FITNESS! I checked out Balasore's First Smart Gym Kiosk and want to join now.`
-      );
-      joinBtn.href = `https://wa.me/${waPhone}?text=${msg}`;
-      if ($('#skJoinLabel')) $('#skJoinLabel').textContent = sk.joinCta;
-    }
-  }
-
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
@@ -2839,16 +2710,55 @@
     target.scrollIntoView({ behavior: 'smooth' });
   });
 
-  window.addEventListener('beforeunload', () => {
+  const resetBeforeLeave = () => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  };
+  window.addEventListener('beforeunload', resetBeforeLeave);
+  window.addEventListener('pagehide', resetBeforeLeave);
+
+  window.addEventListener('pageshow', () => {
+    forceTopOnReload();
   });
 
-  window.addEventListener('pageshow', (e) => {
-    if (e.persisted) forceTopOnReload();
-  });
+  function initOpeningCurtain() {
+    const curtain = $('#rgOpeningCurtain');
+    if (!curtain) return;
+
+    let started = false;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const holdMin = reduced ? 120 : 580;
+    const mountedAt = performance.now();
+
+    const openNow = () => {
+      if (started) return;
+      started = true;
+      const elapsed = performance.now() - mountedAt;
+      const wait = Math.max(0, holdMin - elapsed);
+
+      setTimeout(() => {
+        curtain.classList.add('is-opening');
+        setTimeout(() => {
+          curtain.classList.add('is-done');
+          curtain.setAttribute('aria-hidden', 'true');
+        }, reduced ? 220 : 820);
+      }, wait);
+    };
+
+    if (document.readyState === 'complete') {
+      openNow();
+    } else {
+      window.addEventListener('load', openNow, { once: true });
+      // Never hold visitor if a slow asset or video delays window.load
+      setTimeout(openNow, 900);
+    }
+  }
 
   document.addEventListener('DOMContentLoaded', () => {
-    forceTopOnReload();
+    forceTopOnReload(true);
+    initOpeningCurtain();
     initHeaderAndHours();
     initHeroRing();
     initSplitBuilder();
@@ -2856,7 +2766,6 @@
     initBarbellLab();
     initCollageStage();
     initZonesStrips();
-    initSmartKiosk();
     initProgramsReel();
     initOffersSlider();
     initProgramBook();
@@ -2868,7 +2777,16 @@
     initFooter();
     initScrollReveals();
     forceTopOnReload();
+    requestAnimationFrame(() => forceTopOnReload());
+    setTimeout(() => forceTopOnReload(), 60);
+    setTimeout(() => forceTopOnReload(), 220);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => forceTopOnReload()).catch(() => {});
+    }
   });
 
-  window.addEventListener('load', forceTopOnReload, { once: true });
+  window.addEventListener('load', () => {
+    forceTopOnReload();
+    requestAnimationFrame(() => forceTopOnReload());
+  }, { once: true });
 })();

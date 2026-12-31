@@ -18,11 +18,10 @@ window.GYM_DATA = {
   },
 
   navLinks: [
-    { label: "Stations", href: "#hero" },
+    { label: "Workouts", href: "#hero" },
     { label: "Plans & Services", href: "#builder" },
     { label: "Price Table", href: "#floor" },
     { label: "10 Zones", href: "#zones" },
-    { label: "Smart Kiosk", href: "#smart-kiosk" },
     { label: "Programs", href: "#programs" },
     { label: "The Book", href: "#book" },
     { label: "Inquiry", href: "#booking" }
@@ -42,7 +41,7 @@ window.GYM_DATA = {
   hero: {
     eyebrow: "BALASORE · BIOMETRIC ENTRY · SMART KIOSK · OPEN 7 DAYS",
     headline: "STRENGTH BUILT IN IRON. RESTORED IN COLD.",
-    subcopy: "Drag the training ring or tap any station to inspect lifting bays, Zumba studio, biometric entry, cafeteria & recovery.",
+    subcopy: "Drag the training ring or tap any workout to explore lifting iron, Zumba studio, biometric entry, cafeteria & recovery.",
     props: [
       "assets/props/prop-chalk.png",
       "assets/props/prop-strap.png",
@@ -139,10 +138,10 @@ window.GYM_DATA = {
     subtitle: "Tap + to add Monthly, Quarterly, Half Yearly, or Annual plans onto your pass—One-Time Admission is FREE on Annual.",
     categories: ["Memberships"],
     items: [
-      { id: "mem-monthly", category: "Memberships", name: "Monthly Plan (1 Month)", meta: "One-Time Adm ₹4,000 · 1× Sauna, Steam & Jacuzzi/mo (No Ice Bath)", price: 1800, img: "assets/builder/squat-sm.png", tag: "Monthly" },
-      { id: "mem-quarterly", category: "Memberships", name: "Quarterly Plan (3 Months)", meta: "One-Time Adm ₹3,000 (Save ₹1,600) · 1× Sauna, Steam, Jacuzzi & Ice Bath/mo", price: 4800, img: "assets/builder/bench-sm.png", tag: "3 Months" },
-      { id: "mem-halfyearly", category: "Memberships", name: "Half Yearly (6 Months)", meta: "One-Time Adm ₹2,000 (Save ₹3,800) · 1× Sauna, Steam, Jacuzzi & Ice Bath/mo", price: 9000, img: "assets/builder/deadlift-sm.png", tag: "6 Months" },
-      { id: "mem-annual", category: "Memberships", name: "Annual Plan (12 Months)", meta: "₹1,500/mo effective · Save ₹7,600 total · 1× Sauna, Steam, Jacuzzi & Ice Bath/mo", price: 18000, img: "assets/builder/hypertrophy-sm.png", tag: "ADMISSION FREE" }
+      { id: "mem-monthly", category: "Memberships", name: "Monthly Plan (1 Month)", meta: "One-Time Adm ₹4,000 · 1× Sauna, Steam & Jacuzzi/mo (No Ice Bath)", price: 1800, img: "assets/builder/cal-1.svg", tag: "Monthly" },
+      { id: "mem-quarterly", category: "Memberships", name: "Quarterly Plan (3 Months)", meta: "One-Time Adm ₹3,000 (Save ₹1,600) · 1× Sauna, Steam, Jacuzzi & 1× Ice Bath/mo", price: 4800, img: "assets/builder/cal-3.svg", tag: "3 Months" },
+      { id: "mem-halfyearly", category: "Memberships", name: "Half Yearly (6 Months)", meta: "One-Time Adm ₹2,000 (Save ₹3,800) · 1× Sauna, Steam, Jacuzzi & 1× Ice Bath/mo", price: 9000, img: "assets/builder/cal-6.svg", tag: "6 Months" },
+      { id: "mem-annual", category: "Memberships", name: "Annual Plan (12 Months)", meta: "₹1,500/mo effective · Save ₹7,600 total · 1× Sauna, Steam, Jacuzzi & 1× Ice Bath/mo", price: 18000, img: "assets/builder/cal-12.svg", tag: "ADMISSION FREE" }
     ]
   },
 
@@ -160,7 +159,7 @@ window.GYM_DATA = {
         id: "combo-monthly",
         tag: "Monthly · 1 Month",
         title: "Monthly Plan + Admission",
-        desc: "Full floor, Zumba & Posing Room access. 1× Sauna & 1× Steam & 1× Jacuzzi per month (No Ice Bath). One-time Admission ₹4,000.",
+        desc: "Full floor, Zumba & Posing Room access. 1× Sauna, Steam & Jacuzzi per month (No Ice Bath). One-time Admission ₹4,000.",
         rating: "4.9",
         reviews: "₹4,000 One-Time Adm.",
         oldPrice: "Adm ₹4,000",
@@ -173,7 +172,7 @@ window.GYM_DATA = {
         id: "combo-quarterly",
         tag: "Quarterly · 3 Months",
         title: "Quarterly + 1× Ice Bath/mo",
-        desc: "Effective ₹1,600/mo with ₹1,000 off one-time admission (₹3,000). Includes 1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month.",
+        desc: "Effective ₹1,600/mo with ₹1,000 off one-time admission (₹3,000). Includes 1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month.",
         rating: "4.9",
         reviews: "₹1,600 / mo effective",
         oldPrice: "₹5,400",
@@ -186,7 +185,7 @@ window.GYM_DATA = {
         id: "combo-halfyearly",
         tag: "Half Yearly · 6 Months",
         title: "Half Yearly · Save ₹3,800",
-        desc: "Effective ₹1,500/mo with ₹2,000 off one-time admission (₹2,000). Includes 1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month.",
+        desc: "Effective ₹1,500/mo with ₹2,000 off one-time admission (₹2,000). Includes 1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month.",
         rating: "5.0",
         reviews: "₹1,500 / mo effective",
         oldPrice: "₹10,800",
@@ -199,7 +198,7 @@ window.GYM_DATA = {
         id: "combo-annual",
         tag: "Best Value · FREE Admission",
         title: "Annual · ₹0 Admission",
-        desc: "Effective ₹1,500/mo with Admission completely FREE (save ₹4,000). Includes 1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month.",
+        desc: "Effective ₹1,500/mo with Admission completely FREE (save ₹4,000). Includes 1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month.",
         rating: "5.0",
         reviews: "Once-in-a-lifetime FREE",
         oldPrice: "₹21,600",
@@ -224,7 +223,7 @@ window.GYM_DATA = {
           monthlySave: "Standard",
           admissionSave: "—",
           totalSave: "Base Plan",
-          recovery: "1× Sauna & 1× Steam & 1× Jacuzzi per month (No Ice Bath)"
+          recovery: "1× Sauna, Steam & Jacuzzi per month (No Ice Bath)"
         },
         {
           plan: "Quarterly",
@@ -236,7 +235,7 @@ window.GYM_DATA = {
           monthlySave: "₹200/-",
           admissionSave: "₹1,000/-",
           totalSave: "₹1,600/-",
-          recovery: "1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month"
+          recovery: "1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month"
         },
         {
           plan: "Half Yearly",
@@ -248,7 +247,7 @@ window.GYM_DATA = {
           monthlySave: "₹300/-",
           admissionSave: "₹2,000/-",
           totalSave: "₹3,800/-",
-          recovery: "1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month"
+          recovery: "1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month"
         },
         {
           plan: "Annual",
@@ -260,17 +259,17 @@ window.GYM_DATA = {
           monthlySave: "₹300/-",
           admissionSave: "₹4,000/-",
           totalSave: "₹7,600/-",
-          recovery: "1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month"
+          recovery: "1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month"
         }
       ],
       onceNote: "Admission is for One time Payment (Once in a Life time)",
       savingsTitle: "HOW MUCH YOU SAVE?",
       recoveryTitle: "RECOVERY SERVICES",
       recoveryCards: [
-        { badge: "12", name: "Annual (Yearly) Membership", detail: "1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month" },
-        { badge: "6", name: "Half Yearly Membership", detail: "1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month" },
-        { badge: "3", name: "Quarterly Membership", detail: "1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month" },
-        { badge: "1", name: "Monthly Membership", detail: "1× Sauna & 1× Steam & 1× Jacuzzi per month (No Ice Bath)" }
+        { badge: "12", name: "Annual Membership", detail: "1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month" },
+        { badge: "6", name: "Half Yearly Membership", detail: "1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month" },
+        { badge: "3", name: "Quarterly Membership", detail: "1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month" },
+        { badge: "1", name: "Monthly Membership", detail: "1× Sauna, Steam & Jacuzzi per month (No Ice Bath)" }
       ]
     }
   },
@@ -340,7 +339,7 @@ window.GYM_DATA = {
             metrics: [
               { k: "Biometric Match", v: "99.8% Face ID Lock" },
               { k: "Member Status", v: "Active · All Zones" },
-              { k: "Recovery Left", v: "1× Sauna, Steam, Jacuzzi & Ice Bath" }
+              { k: "Recovery Left", v: "1× Sauna, Steam, Jacuzzi & 1× Ice Bath" }
             ]
           },
           {
@@ -417,7 +416,7 @@ window.GYM_DATA = {
     {
       badge: "BEST VALUE · SAVE ₹7,600",
       title: "Annual Membership · FREE Admission",
-      copy: "Pay ₹18,000 for 12 months (₹1,500/mo effective) with One-Time Admission completely FREE (saves ₹4,000). Includes 1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month.",
+      copy: "Pay ₹18,000 for 12 months (₹1,500/mo effective) with One-Time Admission completely FREE (saves ₹4,000). Includes 1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month.",
       priceTag: "₹18,000 / year · ₹0 Adm",
       cta: "Claim Annual Plan",
       img: "assets/photos/offer-founding.jpg"
@@ -425,7 +424,7 @@ window.GYM_DATA = {
     {
       badge: "HALF YEARLY · SAVE ₹3,800",
       title: "6-Month Strength & Recovery",
-      copy: "Lock in ₹9,000 for 6 months (₹1,500/mo effective) + 50% off Admission (₹2,000). Includes 1× Sauna & 1× Steam & 1× Jacuzzi & 1× Ice Bath per month.",
+      copy: "Lock in ₹9,000 for 6 months (₹1,500/mo effective) + 50% off Admission (₹2,000). Includes 1× Sauna, Steam, Jacuzzi & 1× Ice Bath per month.",
       priceTag: "₹9,000 / 6 months",
       cta: "Select Half Yearly",
       img: "assets/photos/zone-plunge.jpg"
@@ -433,7 +432,7 @@ window.GYM_DATA = {
     {
       badge: "MONTHLY OR QUARTERLY",
       title: "Start from ₹1,800 / month",
-      copy: "Begin Monthly at ₹1,800/mo (1× Sauna, 1× Steam & 1× Jacuzzi/mo — No Ice Bath) or step up to Quarterly at ₹4,800 (adds 1× Ice Bath/mo, saves ₹1,600).",
+      copy: "Begin Monthly at ₹1,800/mo (1× Sauna, Steam & Jacuzzi/mo — No Ice Bath) or step up to Quarterly at ₹4,800 (1× Sauna, Steam, Jacuzzi & 1× Ice Bath/mo, saves ₹1,600).",
       priceTag: "₹1,800 / mo · ₹4,800 / 3 mo",
       cta: "Enroll at Desk",
       img: "assets/photos/zone-conditioning.jpg"
@@ -489,7 +488,7 @@ window.GYM_DATA = {
         highlights: [
           "Step 1 (Heat): 12–15 min inside the 85°C Western Red-Cedar Sauna / Steam / Jacuzzi",
           "Step 2 (Cold): 2–3 min controlled breathwork plunge in the 4°C Ice Bath",
-          "Monthly Credits: 1× Sauna, 1× Steam & 1× Jacuzzi/mo (+ 1× Ice Bath on 3/6/12-Mo Plans)"
+          "Monthly Credits: 1× Sauna, Steam & Jacuzzi/mo (+ 1× Ice Bath on 3/6/12-Mo Plans)"
         ],
         tipLeft: "Heat: 85°C Full-Spectrum",
         tipRight: "Cold: 4°C Ozone Chilled",
@@ -676,76 +675,6 @@ window.GYM_DATA = {
       { id: "Turf Track & Zumba Studio", name: "Turf Track & Zumba Studio" },
       { id: "Screening & Recovery Suite", name: "Screening & Recovery Suite" },
       { id: "Cafeteria & Recovery Lounge", name: "Cafeteria & Recovery Lounge" }
-    ]
-  },
-
-  smartKiosk: {
-    eyebrow: "LOBBY TECH · IN-CLUB DEMO",
-    title: "Balasore's First Smart Gym Kiosk",
-    subline: "Your membership, workout and diet in one touch",
-    actionCta: "See It In Action",
-    videoSrc: "assets/kiosk-demo.mp4",
-    posterImg: "assets/kiosk/kiosk-poster.webp",
-    bgImg: "assets/kiosk/kiosk-bg.webp",
-    joinCta: "Join Now",
-    features: [
-      {
-        id: "upgrade",
-        title: "Upgrade your subscription",
-        desc: "Preview and switch between Monthly, Quarterly, Half Yearly, or Annual plans directly on the lobby screen.",
-        img: "assets/kiosk/feat-upgrade.webp",
-        sampleType: "upgrade",
-        sampleTag: "Sample",
-        sampleTitle: "Sample Member: Aarav S.",
-        sampleLines: [
-          { label: "Monthly", value: "₹1,800", active: false },
-          { label: "Quarterly", value: "₹4,800", active: false },
-          { label: "Annual · ₹0 Adm", value: "₹18,000", active: true }
-        ]
-      },
-      {
-        id: "days",
-        title: "Check how many days are left",
-        desc: "See remaining plan validity, renewal date, and thermal recovery credits in one glance.",
-        img: "assets/kiosk/feat-days.webp",
-        sampleType: "days",
-        sampleTag: "Sample",
-        sampleTitle: "68 Days Left",
-        sampleSub: "Sample Validity · Annual Tier · Active"
-      },
-      {
-        id: "workout",
-        title: "Get a personalised exercise plan",
-        desc: "Follow your assigned daily workout split, sets, reps, and station guidance right before you train.",
-        img: "assets/kiosk/feat-workout.webp",
-        sampleType: "workout",
-        sampleTag: "Sample",
-        sampleTitle: "Sample Day 01 · Upper Push",
-        sampleExercises: [
-          "Flat Barbell Press · 4 × 8",
-          "Incline DB Press · 3 × 10",
-          "25m Sled Finisher · 4 Rounds"
-        ]
-      },
-      {
-        id: "diet",
-        title: "Get diet guidance from a personal dietitian",
-        desc: "Check dietitian-prepared meal targets, protein macros, and daily hydration goals at a tap.",
-        img: "assets/kiosk/feat-diet.webp",
-        sampleType: "diet",
-        sampleTag: "Sample",
-        sampleTitle: "Sample Dietitian Target",
-        sampleMacros: [
-          { label: "Protein", val: "150g", pct: "84%" },
-          { label: "Carbs", val: "210g", pct: "68%" },
-          { label: "Fats", val: "60g", pct: "54%" }
-        ]
-      }
-    ],
-    steps: [
-      { num: "01", label: "Identify yourself", detail: "Step in front of the top kiosk camera for instant member recognition." },
-      { num: "02", label: "Choose a service", detail: "Tap Subscription, Days Left, Exercise Plan, or Dietitian Guidance." },
-      { num: "03", label: "Done", detail: "Your plan, workout targets, or meal guidance appears immediately." }
     ]
   }
 };
