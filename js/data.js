@@ -19,8 +19,8 @@ window.GYM_DATA = {
 
   navLinks: [
     { label: "Workouts", href: "#hero" },
-    { label: "Plans & Services", href: "#builder" },
     { label: "Price Table", href: "#floor" },
+    { label: "Plans & Services", href: "#builder" },
     { label: "10 Zones", href: "#zones" },
     { label: "Programs", href: "#programs" },
     { label: "The Book", href: "#book" },
